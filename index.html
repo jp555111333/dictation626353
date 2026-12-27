@@ -125,7 +125,7 @@ h1 span{color:var(--rose)}
   <fieldset><legend>Sound</legend><div class="chips" id="sSound"></div></fieldset>
   <fieldset><legend>Volume</legend><div class="chips"><label>Quiet <input type="range" id="iVol" min="1" max="10" step="1"> Loud &nbsp;(<span id="volNum"></span>)</label></div></fieldset>
   <h2>How it works</h2>
-  <p>Tap anywhere to begin, then put the phone down. Each progression is in a new key. It plays once, plays again, the answer appears, and it plays one last time while each chord lights up. Then the next one starts by itself. There is no score and nothing to press.</p>
+  <p>Tap anywhere to begin, then put the phone down. Each progression is in a new key. It plays once, plays again, the answer is spoken aloud and shown, and it plays one last time while each chord lights up. Then the next one starts by itself. There is no score and nothing to press.</p>
   <p>A tap anywhere during a silence skips the rest of it. Pause is there if you need it, and a tap anywhere resumes. At the end every progression is listed with its answer, and each can be played again.</p>
   <p>The levels build on each other: 1 has only I, IV and V; 2 adds ii, vi and V7; 3 adds inversions and the cadential six-four; 4 adds seventh chords and their inversions; 5 adds secondary dominants; 6 adds borrowed chords, the Neapolitan sixth and augmented sixths. In minor keys level 2 adds III, VI, VII and V7 instead. Most progressions end at home, some end on V, and from level 2 a few end deceptively. Some begin away from the home chord, which is why it can be sounded first.</p>
   <p>Four-note chords are written in four voices with ordinary voice leading. Three-note chords keep the bass and two upper voices. Two-note chords are the bass and soprano alone, the bare outer voices. The solfège is movable Do, with chromatic syllables (Fi, Le, Ra and so on) where needed.</p>
@@ -359,15 +359,15 @@ var LEVELS=["","1 · I, IV and V","2 · adds ii, vi and V7","3 · adds inversion
 var TEMPO={slow:2.1,med:1.5,fast:1.0};
 
 /* ---------- settings ---------- */
-var S={level:1,nv:4,keys:"major",len:4,tempo:"med",bass:false,sop:false,minor:"do",speak:false,home:true,by:"count",count:10,mins:10,gap:4,next:4,sound:"piano",vol:6};
+var S={level:1,nv:4,keys:"major",len:4,tempo:"med",bass:false,sop:false,minor:"do",speak:true,home:true,by:"count",count:10,mins:10,gap:4,next:4,sound:"piano",vol:6};
 function int(v,lo,hi,d){v=Math.round(+v);return v>=lo&&v<=hi?v:d}
 try{var sv=JSON.parse(localStorage.getItem("progression-trainer-settings"));if(sv&&typeof sv==="object"){
   S.level=int(sv.level,1,6,1);S.nv=int(sv.nv,2,4,4);S.len=int(sv.len,3,8,4);
   if(sv.keys==="minor"||sv.keys==="mix")S.keys=sv.keys;if(TEMPO[sv.tempo])S.tempo=sv.tempo;
-  S.bass=!!sv.bass;S.sop=!!sv.sop;S.speak=!!sv.speak;S.home=sv.home!==false;if(sv.minor==="la")S.minor="la";
+  S.bass=!!sv.bass;S.sop=!!sv.sop;S.speak=sv.v>=2?!!sv.speak:true; /* reading aloud became the default on 27 Dec: older saved settings are switched on once */S.home=sv.home!==false;if(sv.minor==="la")S.minor="la";
   if(sv.by==="time")S.by="time";S.count=int(sv.count,1,200,10);S.mins=int(sv.mins,1,180,10);
   S.gap=int(sv.gap,0,120,4);S.next=int(sv.next,0,120,4);if(sv.sound==="synth")S.sound="synth";S.vol=int(sv.vol,1,10,6)}}catch(e){}
-function save(){try{localStorage.setItem("progression-trainer-settings",JSON.stringify(S))}catch(e){}}
+function save(){try{S.v=2;localStorage.setItem("progression-trainer-settings",JSON.stringify(S))}catch(e){}}
 
 /* ---------- sound (same piano as the Solfège Ear Trainer) ---------- */
 var ctx=null,master=null,live=[],timers=[];
@@ -433,8 +433,8 @@ var sayTok=0;
 function speak(text,cb){
   var tk=++sayTok,done=false,fin=function(){if(!done&&tk===sayTok){done=true;cb()}};
   if(!S.speak||!window.speechSynthesis||!window.SpeechSynthesisUtterance)return cb();
-  try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(text);u.rate=.85;u.onend=fin;u.onerror=fin;speechSynthesis.speak(u);
-    setTimeout(fin,(4+text.split(" ").length*.8)*1000)}catch(e){fin()}
+  try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(text);u.lang="en-US";u.rate=.85;u.onend=fin;u.onerror=fin;speechSynthesis.speak(u);
+    setTimeout(fin,(6+text.split(" ").length)*1000)}catch(e){fin()}
 }
 function shush(){sayTok++;try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}}
 
@@ -477,7 +477,7 @@ function wake(on){try{if(on&&navigator.wakeLock)navigator.wakeLock.request("scre
 function idle(){
   hush();shush();clearTimeout(waitT);clearInterval(tick);wake(false);state="idle";sess=null;P=null;paused=false;inWait=false;shownAt=Date.now();
   view("quiz");$("topBtn").textContent="Settings";$("go").hidden=false;$("go").disabled=false;$("pause").hidden=true;
-  set("Tap anywhere to begin","Each progression plays twice, the answer appears, then it plays once more. Nothing to press.");
+  set("Tap anywhere to begin","Each progression plays twice, the answer is spoken and shown, then it plays once more. Nothing to press or look at.");
   pill(-1);bar(0);$("ans").innerHTML="";$("ans").className="ans";meta();
 }
 function begin(){
@@ -551,7 +551,7 @@ function buildSettings(){
   chips($("sLines"),"checkbox","li",[{v:"bass",t:"What the bass did, in solfège"},{v:"sop",t:"What the soprano did, in solfège"}],function(v){return S[v]},function(v,on){S[v]=on;save();buildSettings()});
   chips($("sMinor"),"radio","m",[{v:"do",t:"Do-based (Do Re Me Fa Sol Le Te)"},{v:"la",t:"La-based (La Ti Do Re Mi Fa Sol)"}],function(v){return S.minor===v},function(v){S.minor=v;save()});
   $("fMinor").hidden=S.keys==="major"||!(S.bass||S.sop);
-  chips($("sExtra"),"checkbox","ex",[{v:"home",t:"Sound the home chord before each progression"},{v:"speak",t:"Read the answer aloud"}],function(v){return S[v]},function(v,on){S[v]=on;save()});
+  chips($("sExtra"),"checkbox","ex",[{v:"home",t:"Sound the home chord before each progression"},{v:"speak",t:"Say the answer aloud"}],function(v){return S[v]},function(v,on){S[v]=on;save()});
   chips($("sBy"),"radio","by",[{v:"count",t:"A number of progressions"},{v:"time",t:"A length of time"}],function(v){return S.by===v},function(v){S.by=v;save();buildSettings()});
   $("lCount").hidden=S.by!=="count";$("lMins").hidden=S.by!=="time";
   chips($("sSound"),"radio","snd",[{v:"piano",t:"Piano"},{v:"synth",t:"Synthesizer"}],function(v){return S.sound===v},function(v){S.sound=v;save();test()});
