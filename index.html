@@ -134,7 +134,7 @@ h1 span{color:var(--rose)}
   <h2>How it works</h2>
   <p>Tap anywhere to begin, then put the phone down. Each progression is in a new key. It plays once, plays again, the answer is spoken aloud and shown, and it plays one last time while each chord lights up. Then the next one starts by itself. There is no score and nothing to press.</p>
   <p>A tap anywhere during a silence skips the rest of it. Pause is there if you need it, and a tap anywhere resumes. At the end every progression is listed with its answer, and each can be played again.</p>
-  <p>The levels build on each other: 1 has only I, IV and V; 2 adds ii, vi and V7; 3 adds inversions and the cadential six-four; 4 adds seventh chords and their inversions; 5 adds secondary dominants; 6 adds borrowed chords, the Neapolitan sixth and augmented sixths. In minor keys level 2 adds III, VI, VII and V7 instead. Most progressions end at home, some end on V, and from level 2 a few end deceptively. Some begin away from the home chord, which is why it can be sounded first.</p>
+  <p>The levels build on each other: 1 has only I, IV and V; 2 adds ii, vi and V7; 3 adds inversions and the cadential six-four; 4 adds seventh chords and their inversions; 5 adds secondary dominants; 6 adds borrowed chords, the Neapolitan sixth and augmented sixths. In minor keys level 2 adds III, VI, VII and V7 instead. Most progressions end at home, some end on V, and from level 2 a few end deceptively. Some begin away from the home chord; only those have the home chord sounded first.</p>
   <p>Four-note chords are written in four voices with ordinary voice leading. Three-note chords keep the bass and two upper voices. Two-note chords are the bass and soprano alone, the bare outer voices. The solfège is movable Do, with chromatic syllables (Fi, Le, Ra and so on) where needed.</p>
   <p>Rhythm dictation works the same way. One bar of clicks counts you in, then the rhythm is played on a single piano note, twice, and the answer is spoken and drawn bar by bar before the last playing. Its levels: 1 has quarters, halves and pairs of eighths; 2 adds rests, dotted halves and whole notes; 3 adds the dotted quarter with an eighth, and four sixteenths; 4 adds eighth-and-sixteenth figures, off-beat eighths and syncopation; 5 adds dotted eighth with sixteenth figures; 6 adds triplets and sixteenth rests.</p>
   <p>Only these settings are saved, in this browser. Nothing is tracked or sent anywhere. Piano notes are recordings from the Fluid R3 GM soundfont (Creative Commons Attribution 3.0), prepared by the midi-js-soundfonts project.</p>
@@ -595,7 +595,7 @@ function begin(){
 function nextProblem(){
   if(S.by==="time"?sess.sec>=S.mins*60:sess.list.length>=S.count){finish();return}
   P=makeProblem();sess.list.push(P);meta();renderAns($("ans"),P,false);
-  steps=[];if(S.home&&P.type!=="r")steps.push({t:"home"});
+  steps=[];if(S.home&&P.type!=="r"&&P.ids[0]!=="I"&&P.ids[0]!=="i")steps.push({t:"home"}); /* user: no need when the progression itself starts on the home chord */
   steps.push({t:"play",pill:0,a:"Listen"},{t:"wait",s:S.gap,pill:0,a:"Listen",b:"It plays again in a moment."},
     {t:"play",pill:1,a:"Listen again"},{t:"wait",s:S.gap,pill:1,a:"Listen again",b:"The answer is next."},
     {t:"show",pill:2,a:"The answer"},{t:"wait",s:1.5,pill:2,a:"The answer"},
@@ -660,7 +660,7 @@ function buildSettings(){
   chips($("sLines"),"checkbox","li",[{v:"bass",t:"What the bass did, in solfège"},{v:"sop",t:"What the soprano did, in solfège"}],function(v){return S[v]},function(v,on){S[v]=on;save();buildSettings()});
   chips($("sMinor"),"radio","m",[{v:"do",t:"Do-based (Do Re Me Fa Sol Le Te)"},{v:"la",t:"La-based (La Ti Do Re Mi Fa Sol)"}],function(v){return S.minor===v},function(v){S.minor=v;save()});
   $("fMinor").hidden=R||S.keys==="major"||!(S.bass||S.sop);
-  chips($("sExtra"),"checkbox","ex",(R?[{v:"click",t:"Click on every beat while the rhythm plays"}]:[{v:"home",t:"Sound the home chord before each progression"}]).concat([{v:"speak",t:"Say the answer aloud"}]),function(v){return S[v]},function(v,on){S[v]=on;save()});
+  chips($("sExtra"),"checkbox","ex",(R?[{v:"click",t:"Click on every beat while the rhythm plays"}]:[{v:"home",t:"Sound the home chord first when a progression starts on another chord"}]).concat([{v:"speak",t:"Say the answer aloud"}]),function(v){return S[v]},function(v,on){S[v]=on;save()});
   chips($("sBy"),"radio","by",[{v:"count",t:"A number of problems"},{v:"time",t:"A length of time"}],function(v){return S.by===v},function(v){S.by=v;save();buildSettings()});
   $("lCount").hidden=S.by!=="count";$("lMins").hidden=S.by!=="time";
   chips($("sSound"),"radio","snd",[{v:"piano",t:"Piano"},{v:"synth",t:"Synthesizer"}],function(v){return S.sound===v},function(v){S.sound=v;save();test()});
