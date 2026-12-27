@@ -1,4 +1,4 @@
-# Chord Progression Trainer
+# Dictation
 
 Hands-free harmonic dictation. Tap once to begin: each chord progression plays on piano twice, the Roman-numeral answer appears (with the bass and soprano lines in solfège if you want them), and it plays one last time. Then the next one starts by itself.
 

@@ -1,6 +1,6 @@
 {
- "name": "Chord Progression Trainer",
- "short_name": "Progressions",
+ "name": "Dictation",
+ "short_name": "Dictation",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",

@@ -1,4 +1,4 @@
-/* Chord Progression Trainer offline copy. Saved copy first, refreshed behind, so an upload shows on the second open. */
+/* Dictation offline copy. Saved copy first, refreshed behind, so an upload shows on the second open. */
 const CACHE="progression-trainer-v1";
 const FILES=["./","index.html","piano.js","manifest.json","icon-192.png","icon-512.png","apple-touch-icon.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
