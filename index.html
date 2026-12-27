@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dictation</title>
-<meta name="claude:search" content="Dictation: a hands-free ear-training app for harmonic dictation. It plays a chord progression on piano twice, shows the Roman numeral answer (optionally with the bass and soprano lines in solfège), then plays it once more. Six difficulty levels, two-, three- or four-note chords, major and minor keys, session by number of progressions or by time, review at the end.">
+<meta name="claude:search" content="Dictation: a hands-free ear-training app for harmonic and rhythm dictation. It plays a chord progression or a rhythm on piano twice, says the answer aloud, shows the Roman numeral answer (optionally with the bass and soprano lines in solfège), then plays it once more. Six difficulty levels, two-, three- or four-note chords, major and minor keys, session by number of progressions or by time, review at the end.">
 <meta name="theme-color" content="#f6f0e2" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1d1a17" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.json">
@@ -50,6 +50,9 @@ h1 span{color:var(--rose)}
 .col .rn.q{color:var(--soft);font-weight:400}
 .col .sop,.col .bas{font-size:.95rem;color:var(--rose);min-height:1.4em}
 .col .bas{color:var(--soft)}
+.rh{width:100%;height:auto;display:block;color:var(--ink)}
+.ans.rhy{max-width:440px}
+.col.bar{padding:6px 4px}
 .cap{grid-column:1/-1;font-size:.8rem;color:var(--soft);letter-spacing:.03em}
 .cap b{font-weight:400;color:var(--rose)}
 .btn[aria-pressed=true]{border-color:var(--rose);box-shadow:0 0 0 1px var(--rose)}
@@ -111,17 +114,21 @@ h1 span{color:var(--rose)}
 
 <section class="card" id="about" hidden>
   <h2>Settings</h2>
+  <fieldset><legend>Dictation type</legend><div class="chips" id="sType"></div></fieldset>
   <fieldset><legend>Level</legend><div class="chips" id="sLevel"></div></fieldset>
-  <fieldset><legend>Notes in each chord</legend><div class="chips" id="sNv"></div></fieldset>
-  <fieldset><legend>Key</legend><div class="chips" id="sKeys"></div></fieldset>
-  <fieldset><legend>Chords in each progression</legend><div class="chips" id="sLen"></div></fieldset>
+  <fieldset class="onlyR"><legend>Meter</legend><div class="chips" id="sMeter"></div></fieldset>
+  <fieldset class="onlyR"><legend>Length of each rhythm</legend><div class="chips" id="sBars"></div></fieldset>
+  <fieldset class="onlyR"><legend>The answer is said as</legend><div class="chips" id="sSay"></div></fieldset>
+  <fieldset class="onlyC"><legend>Notes in each chord</legend><div class="chips" id="sNv"></div></fieldset>
+  <fieldset class="onlyC"><legend>Key</legend><div class="chips" id="sKeys"></div></fieldset>
+  <fieldset class="onlyC"><legend>Chords in each progression</legend><div class="chips" id="sLen"></div></fieldset>
   <fieldset><legend>Tempo</legend><div class="chips" id="sTempo"></div></fieldset>
-  <fieldset><legend>The answer also shows</legend><div class="chips" id="sLines"></div></fieldset>
+  <fieldset class="onlyC"><legend>The answer also shows</legend><div class="chips" id="sLines"></div></fieldset>
   <fieldset id="fMinor"><legend>Minor syllables</legend><div class="chips" id="sMinor"></div></fieldset>
   <fieldset><legend>Extras</legend><div class="chips" id="sExtra"></div></fieldset>
   <fieldset><legend>Session length</legend><div class="chips" id="sBy"></div>
-    <div class="chips" style="margin-top:6px"><label id="lCount">How many <input type="number" id="iCount" min="1" max="200" step="1" inputmode="numeric"> progressions</label><label id="lMins">How long <input type="number" id="iMins" min="1" max="180" step="1" inputmode="numeric"> minutes</label></div></fieldset>
-  <fieldset><legend>Seconds of silence</legend><div class="chips"><label>After each playing <input type="number" id="iGap" min="0" max="120" step="1" inputmode="numeric"></label><label>Before the next progression <input type="number" id="iNext" min="0" max="120" step="1" inputmode="numeric"></label></div></fieldset>
+    <div class="chips" style="margin-top:6px"><label id="lCount">How many <input type="number" id="iCount" min="1" max="200" step="1" inputmode="numeric"> problems</label><label id="lMins">How long <input type="number" id="iMins" min="1" max="180" step="1" inputmode="numeric"> minutes</label></div></fieldset>
+  <fieldset><legend>Seconds of silence</legend><div class="chips"><label>After each playing <input type="number" id="iGap" min="0" max="120" step="1" inputmode="numeric"></label><label>Before the next one <input type="number" id="iNext" min="0" max="120" step="1" inputmode="numeric"></label></div></fieldset>
   <fieldset><legend>Sound</legend><div class="chips" id="sSound"></div></fieldset>
   <fieldset><legend>Volume</legend><div class="chips"><label>Quiet <input type="range" id="iVol" min="1" max="10" step="1"> Loud &nbsp;(<span id="volNum"></span>)</label></div></fieldset>
   <h2>How it works</h2>
@@ -129,6 +136,7 @@ h1 span{color:var(--rose)}
   <p>A tap anywhere during a silence skips the rest of it. Pause is there if you need it, and a tap anywhere resumes. At the end every progression is listed with its answer, and each can be played again.</p>
   <p>The levels build on each other: 1 has only I, IV and V; 2 adds ii, vi and V7; 3 adds inversions and the cadential six-four; 4 adds seventh chords and their inversions; 5 adds secondary dominants; 6 adds borrowed chords, the Neapolitan sixth and augmented sixths. In minor keys level 2 adds III, VI, VII and V7 instead. Most progressions end at home, some end on V, and from level 2 a few end deceptively. Some begin away from the home chord, which is why it can be sounded first.</p>
   <p>Four-note chords are written in four voices with ordinary voice leading. Three-note chords keep the bass and two upper voices. Two-note chords are the bass and soprano alone, the bare outer voices. The solfège is movable Do, with chromatic syllables (Fi, Le, Ra and so on) where needed.</p>
+  <p>Rhythm dictation works the same way. One bar of clicks counts you in, then the rhythm is played on a single piano note, twice, and the answer is spoken and drawn bar by bar before the last playing. Its levels: 1 has quarters, halves and pairs of eighths; 2 adds rests, dotted halves and whole notes; 3 adds the dotted quarter with an eighth, and four sixteenths; 4 adds eighth-and-sixteenth figures, off-beat eighths and syncopation; 5 adds dotted eighth with sixteenth figures; 6 adds triplets and sixteenth rests.</p>
   <p>Only these settings are saved, in this browser. Nothing is tracked or sent anywhere. Piano notes are recordings from the Fluid R3 GM soundfont (Creative Commons Attribution 3.0), prepared by the midi-js-soundfonts project.</p>
   <button class="btn main" id="done">Done</button>
 </section>
@@ -346,7 +354,34 @@ function gen(level,minor,n,prev){
 }
 var SYL=[{"0":"Do","1":"Di"},{"0":"Re","1":"Ri","-1":"Ra"},{"0":"Mi","-1":"Me"},{"0":"Fa","1":"Fi"},{"0":"Sol","1":"Si","-1":"Se"},{"0":"La","1":"Li","-1":"Le"},{"0":"Ti","-1":"Te"}];
 function syl(o,la){var d=o.d,a=o.a;if(la){d=(o.d+5)%7;a=norm(o.s+9-MAJ[d])}return SYL[d][a]||SYL[d][0]+(a>0?"♯":"♭")}
-if(typeof module!=="undefined")module.exports={VOC:VOC,gen:gen,voice:voice,syl:syl,trans:trans,cands:cands};
+/* Rhythm dictation. A cell is one figure: id, beats, level, onsets [tick, length] at 12 ticks a beat, spoken name. No onsets = a rest. */
+var RC=[
+["q",1,1,[[0,12]],"quarter"],["h",2,1,[[0,24]],"half"],["ee",1,1,[[0,6],[6,6]],"two eighths"],
+["qr",1,2,[],"quarter rest"],["dh",3,2,[[0,36]],"dotted half"],["w",4,2,[[0,48]],"whole"],["hr",2,2,[],"half rest"],
+["dqe",2,3,[[0,18],[18,6]],"dotted quarter, eighth"],["ssss",1,3,[[0,3],[3,3],[6,3],[9,3]],"four sixteenths"],
+["ess",1,4,[[0,6],[6,3],[9,3]],"eighth, two sixteenths"],["sse",1,4,[[0,3],[3,3],[6,6]],"two sixteenths, eighth"],
+["ere",1,4,[[6,6]],"eighth rest, eighth"],["eqe",2,4,[[0,6],[6,12],[18,6]],"eighth, quarter, eighth"],
+["des",1,5,[[0,9],[9,3]],"dotted eighth, sixteenth"],["sde",1,5,[[0,3],[3,9]],"sixteenth, dotted eighth"],["ses",1,5,[[0,3],[3,6],[9,3]],"sixteenth, eighth, sixteenth"],
+["trip",1,6,[[0,4],[4,4],[8,4]],"triplet"],["srs",1,6,[[3,3],[6,3],[9,3]],"sixteenth rest, three sixteenths"]];
+function genRhythm(level,meter,nb){
+  var bars=[];
+  for(var t=0;t<60;t++){var has=false;bars=[];
+    for(var b=0;b<nb;b++){var bar=[],pos=0,end=meter,tail=null,prevRest=false;
+      if(b===nb-1){tail=Math.random()<.5?"h":"q";end=meter-(tail==="h"?2:1)} /* always finishes on a plain long note */
+      while(pos<end){var opts=[],tot=0;
+        RC.forEach(function(c){var n=c[1],rest=!c[3].length;
+          if(c[2]>level||n>end-pos)return;
+          if(n===2&&(meter===4?pos%2:pos>1))return;if(n===3&&pos>(meter===4?1:0))return;if(n===4&&(pos||meter!==4))return;
+          if(rest&&(prevRest||(b===0&&pos===0)))return;
+          var w=(c[2]===level?3:1)*(n>1||rest?.5:1);opts.push([c,w]);tot+=w});
+        var r=Math.random()*tot,pick=opts[0][0];for(var i=0;i<opts.length;i++){r-=opts[i][1];if(r<=0){pick=opts[i][0];break}}
+        bar.push({c:pick,pos:pos});pos+=pick[1];prevRest=!pick[3].length;if(pick[2]===level)has=true}
+      if(tail){var tc=RC[tail==="h"?1:0];bar.push({c:tc,pos:end});if(level===1)has=true}
+      bars.push(bar)}
+    if(has)return bars}
+  return bars;
+}
+if(typeof module!=="undefined")module.exports={VOC:VOC,gen:gen,voice:voice,syl:syl,trans:trans,cands:cands,RC:RC,genRhythm:genRhythm};
 /*END ENGINE*/
 </script>
 <script>
@@ -355,18 +390,21 @@ if(typeof module!=="undefined")module.exports={VOC:VOC,gen:gen,voice:voice,syl:s
 if(typeof document==="undefined")return;
 var $=function(id){return document.getElementById(id)};
 var KEYS=["C","D♭","D","E♭","E","F","F♯","G","A♭","A","B♭","B"],MINKEYS=["C","C♯","D","E♭","E","F","F♯","G","G♯","A","B♭","B"];
+var LEVELS_R=["","1 · quarters, halves and pairs of eighths","2 · adds rests, dotted halves and whole notes","3 · adds dotted quarter with eighth, and four sixteenths","4 · adds eighth-and-sixteenth figures, off-beat eighths and syncopation","5 · adds dotted eighth with sixteenth figures","6 · adds triplets and sixteenth rests"];
+var BPM={slow:60,med:76,fast:96};
 var LEVELS=["","1 · I, IV and V","2 · adds ii, vi and V7","3 · adds inversions and the cadential six-four","4 · adds seventh chords and their inversions","5 · adds secondary dominants","6 · adds borrowed chords, Neapolitan and augmented sixths"];
 var TEMPO={slow:2.1,med:1.5,fast:1.0};
 
 /* ---------- settings ---------- */
-var S={level:1,nv:4,keys:"major",len:4,tempo:"med",bass:false,sop:false,minor:"do",speak:true,home:true,by:"count",count:10,mins:10,gap:4,next:4,sound:"piano",vol:6};
+var S={level:1,nv:4,keys:"major",len:4,tempo:"med",bass:false,sop:false,minor:"do",speak:true,home:true,by:"count",count:10,mins:10,gap:4,next:4,sound:"piano",vol:6,type:"chords",meter:"4",bars:2,say:"values",click:true};
 function int(v,lo,hi,d){v=Math.round(+v);return v>=lo&&v<=hi?v:d}
 try{var sv=JSON.parse(localStorage.getItem("progression-trainer-settings"));if(sv&&typeof sv==="object"){
   S.level=int(sv.level,1,6,1);S.nv=int(sv.nv,2,4,4);S.len=int(sv.len,3,8,4);
   if(sv.keys==="minor"||sv.keys==="mix")S.keys=sv.keys;if(TEMPO[sv.tempo])S.tempo=sv.tempo;
   S.bass=!!sv.bass;S.sop=!!sv.sop;S.speak=sv.v>=2?!!sv.speak:true; /* reading aloud became the default on 27 Dec: older saved settings are switched on once */S.home=sv.home!==false;if(sv.minor==="la")S.minor="la";
   if(sv.by==="time")S.by="time";S.count=int(sv.count,1,200,10);S.mins=int(sv.mins,1,180,10);
-  S.gap=int(sv.gap,0,120,4);S.next=int(sv.next,0,120,4);if(sv.sound==="synth")S.sound="synth";S.vol=int(sv.vol,1,10,6)}}catch(e){}
+  S.gap=int(sv.gap,0,120,4);S.next=int(sv.next,0,120,4);if(sv.sound==="synth")S.sound="synth";S.vol=int(sv.vol,1,10,6);
+  if(sv.type==="rhythm")S.type="rhythm";if(sv.meter==="3"||sv.meter==="mix")S.meter=sv.meter;if(sv.bars===1||sv.bars===4)S.bars=sv.bars;if(sv.say==="count")S.say="count";S.click=sv.click!==false}}catch(e){}
 function save(){try{S.v=2;localStorage.setItem("progression-trainer-settings",JSON.stringify(S))}catch(e){}}
 
 /* ---------- sound (same piano as the Solfège Ear Trainer) ---------- */
@@ -410,7 +448,21 @@ function hush(){live.forEach(function(o){try{o.stop()}catch(e){}});live=[];timer
 function later(fn,sec){timers.push(setTimeout(fn,sec*1000))}
 /* one chord: the outer voices sit a little forward so the bass and soprano lines can be followed */
 function chord(p,t,d){var n=p.length;p.forEach(function(m,i){tone(m,t,d,n===1?.5:i===0?.3:i===n-1?.32:.22)})}
+function click(t,acc){var o=ctx.createOscillator(),g=ctx.createGain();o.type="square";o.frequency.value=acc?1500:1000;
+  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(acc?.2:.13,t+.002);g.gain.exponentialRampToValueAtTime(.0001,t+.05);
+  o.connect(g);g.connect(master);o.start(t);o.stop(t+.07);live.push(o)}
+/* one bar of clicks counts in, then the rhythm on a single piano note */
+function playRhythm(P,el,cb){
+  hush();var bt=60/P.bpm,t0=ctx.currentTime+.12,m=P.meter,cols=el?el.querySelectorAll(".col[data-i]"):[],i;
+  for(i=0;i<m;i++)click(t0+i*bt,i===0);
+  P.bars.forEach(function(bar,b){var st=t0+(m+b*m)*bt;
+    if(S.click)for(var k=0;k<m;k++)click(st+k*bt,k===0);
+    bar.forEach(function(x){x.c[3].forEach(function(o){tone(72,st+(x.pos+o[0]/12)*bt,Math.max(.12,o[1]/12*bt*.88),.5)})});
+    later(function(){for(var k=0;k<cols.length;k++)cols[k].classList.toggle("on",k===b)},.12+(m+b*m)*bt)});
+  later(function(){for(var k=0;k<cols.length;k++)cols[k].classList.remove("on");cb&&cb()},.12+m*(P.bars.length+1)*bt+.35);
+}
 function playProg(P,el,cb){
+  if(P.type==="r")return playRhythm(P,el,cb);
   hush();var step=TEMPO[S.tempo],t0=ctx.currentTime+.12,n=P.v.length,cols=el?el.querySelectorAll(".col[data-i]"):[];
   P.v.forEach(function(x,i){var last=i===n-1;chord(x.p,t0+i*step,last?step*1.7:step*.86);
     later(function(){for(var k=0;k<cols.length;k++)cols[k].classList.toggle("on",k===i)},.12+i*step)});
@@ -444,18 +496,67 @@ function labHTML(l){var p=l.split("|"),f=p[1]||"",h=esc(p[0]);
   if(/^\d\d$/.test(f))h+='<span class="fig"><i>'+f[0]+'</i><i>'+f[1]+'</i></span>';else if(f)h+="<sup>"+esc(f)+"</sup>";
   return h+(p[2]||"")}
 function line(P,voice){var la=P.minor&&S.minor==="la";return P.v.map(function(x,i){return syl(P.chs[i].tones[x.ti[voice==="bass"?0:x.ti.length-1]],la)})}
+/* rhythm notation, one small drawing per bar */
+function beams(run,T){
+  var h="",n=run.length,i;if(!n)return h;
+  if(n===1){for(i=0;i<(run[0].d<=3?2:1);i++)h+='<path d="M'+run[0].x+" "+(T+i*6)+'c1 5 8 6 6 14" fill="none" stroke="currentColor" stroke-width="1.6"/>';return h}
+  function seg(a,b,y){return'<line x1="'+a+'" y1="'+y+'" x2="'+b+'" y2="'+y+'" stroke="currentColor" stroke-width="3.4"/>'}
+  h+=seg(run[0].x-.6,run[n-1].x+.6,T+1.2);
+  for(i=0;i<n;i++)if(run[i].d===3){
+    if(i+1<n&&run[i+1].d===3)h+=seg(run[i].x-.6,run[i+1].x+.6,T+7);
+    else if(!(i>0&&run[i-1].d===3))h+=i===0?seg(run[i].x-.6,run[i].x+6,T+7):seg(run[i].x-6,run[i].x+.6,T+7)}
+  if(run[0].d===4)h+='<text x="'+(run[0].x+run[n-1].x)/2+'" y="'+(T-3)+'" font-size="9" text-anchor="middle" fill="currentColor" font-style="italic">3</text>';
+  return h;
+}
+function barSVG(P,b){
+  var BW=46,pad=12,m=P.meter,W=pad*2+m*BW,Y=40,T=13,k;
+  function X(pos,t){return pad+8+(pos+t/12)*BW}
+  var h='<svg viewBox="0 0 '+W+' 66" class="rh" role="img" aria-label="'+esc(barSay(P,b))+'"><line x1="2" y1="'+Y+'" x2="'+(W-2)+'" y2="'+Y+'" stroke="currentColor" stroke-width="1" opacity=".22"/>';
+  P.bars[b].forEach(function(x){var c=x.c,on=c[3],id=c[0],x0=X(x.pos,0),run=[];
+    if(id==="qr")h+='<path d="M'+(x0-1)+" "+(Y-21)+'l5 7l-5 6l5 7q-7 -2 -4 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>';
+    if(id==="hr")h+='<rect x="'+(x0-3)+'" y="'+(Y-6)+'" width="13" height="6" fill="currentColor"/>';
+    if(id==="ere"||id==="srs")for(k=0;k<(id==="srs"?2:1);k++)h+='<circle cx="'+(x0-1)+'" cy="'+(Y-11+k*7)+'" r="2.1" fill="currentColor"/><path d="M'+(x0-1)+" "+(Y-10+k*7)+"q4 0 6 -3"+'" fill="none" stroke="currentColor" stroke-width="1.3"/>';
+    if(id==="ere"||id==="srs")h+='<line x1="'+(x0+5.3)+'" y1="'+(Y-14)+'" x2="'+(x0+1)+'" y2="'+(Y+8)+'" stroke="currentColor" stroke-width="1.3"/>';
+    on.forEach(function(o,i){var nx=X(x.pos,o[0]),d=o[1];
+      h+='<ellipse cx="'+nx+'" cy="'+Y+'" rx="4.8" ry="3.5" transform="rotate(-20 '+nx+" "+Y+')" '+(d>=24?'fill="none" stroke="currentColor" stroke-width="1.5"':'fill="currentColor"')+"/>";
+      if(d<48)h+='<line x1="'+(nx+4.3)+'" y1="'+(Y-1)+'" x2="'+(nx+4.3)+'" y2="'+T+'" stroke="currentColor" stroke-width="1.3"/>';
+      if(d===36||d===18||d===9)h+='<circle cx="'+(nx+9.5)+'" cy="'+(Y-3)+'" r="1.5" fill="currentColor"/>';
+      if(d<12)run.push({x:nx+4.3,d:d});
+      if(d>=12||i===on.length-1){h+=beams(run,T);run=[]}});
+  });
+  for(k=0;k<m;k++)h+='<text x="'+X(k,0)+'" y="61" font-size="8" text-anchor="middle" fill="currentColor" opacity=".55">'+(k+1)+"</text>";
+  h+='<line x1="'+(W-2)+'" y1="'+(T+6)+'" x2="'+(W-2)+'" y2="'+(Y+10)+'" stroke="currentColor" stroke-width="'+(b===P.bars.length-1?3:1.2)+'"/>';
+  return h+"</svg>";
+}
+var ORD=["one","two","three","four"];
+function barSay(P,b){return P.bars[b].map(function(x){return x.c[4]}).join(", ")}
+function barCount(P,b){var out=[];
+  P.bars[b].forEach(function(x){var on=x.c[3],by={},k;
+    if(!on.length){for(k=0;k<x.c[1];k++)out.push("rest");return}
+    on.forEach(function(o){var a=x.pos*12+o[0],bt=Math.floor(a/12);(by[bt]=by[bt]||[]).push({0:ORD[bt],3:"ee",6:"and",9:"uh",4:"trip",8:"let"}[a%12])});
+    Object.keys(by).forEach(function(q){out.push(by[q].join(" "))})});
+  return out.join(", ")}
+function rhythmSay(P){var f=S.say==="count"?barCount:barSay,n=P.bars.length;
+  return(S.meter==="mix"?"In "+ORD[P.meter-1]+". ":"")+P.bars.map(function(_,b){return(n>1?"Bar "+ORD[b]+": ":"")+f(P,b)+"."}).join(" ")}
+function renderR(el,P,shown){
+  el.innerHTML=P.bars.map(function(_,b){return'<div class="col bar" data-i="'+b+'">'+(shown?barSVG(P,b):'<span class="rn q">?</span>')+"</div>"}).join("");
+  el.className="ans rhy";el.style.setProperty("--n",1);
+}
 function renderAns(el,P,shown){
+  if(P.type==="r")return renderR(el,P,shown);
   var h="",sop=shown&&S.sop?line(P,"sop"):null,bas=shown&&S.bass?line(P,"bass"):null;
   if(sop||bas)h+='<div class="cap">'+(sop?"<b>Soprano above</b>":"")+(sop&&bas?" · ":"")+(bas?"Bass below":"")+"</div>";
   P.chs.forEach(function(c,i){h+='<div class="col" data-i="'+i+'">'+(sop?'<span class="sop">'+sop[i]+"</span>":"")+
     '<span class="rn'+(shown?"":" q")+'">'+(shown?labHTML(c.lab):"?")+"</span>"+(bas?'<span class="bas">'+bas[i]+"</span>":"")+"</div>"});
   var n=P.chs.length;el.innerHTML=h;el.className="ans"+(n===5||n===6?" many":"");el.style.setProperty("--n",n<=6?n:Math.ceil(n/2));
 }
-function keyName(P){return(P.minor?MINKEYS:KEYS)[P.pc]+(P.minor?" minor":" major")}
+function keyName(P){if(P.type==="r")return P.meter+"/4 time";return(P.minor?MINKEYS:KEYS)[P.pc]+(P.minor?" minor":" major")}
 
 /* ---------- a session ---------- */
 var state="idle",sess=null,P=null,steps=[],cur=0,paused=false,inWait=false,waitT=null,tick=null,shownAt=0,lastIds=null,lastPc=-1,wakeLock=null;
 function makeProblem(){
+  if(S.type==="rhythm"){var m=S.meter==="mix"?(Math.random()<.5?3:4):+S.meter;var bars,sig,n=0;do{bars=genRhythm(S.level,m,S.bars);sig=m+":"+bars.map(function(b){return b.map(function(x){return x.c[0]}).join(" ")}).join("|")}while(sig===lastIds&&++n<8);
+    lastIds=sig;return{type:"r",meter:m,bars:bars,bpm:BPM[S.tempo]}}
   var minor=S.keys==="minor"||(S.keys==="mix"&&Math.random()<.5),pc,ids,v=null,tries=0;
   do{pc=Math.floor(Math.random()*12)}while(pc===lastPc);
   do{ids=gen(S.level,minor,S.len,lastIds);v=ids&&voice(ids.map(function(id){return VOC[minor?"min":"maj"][id]}),pc,S.nv)}while((!v||v.cost>250)&&++tries<12);
@@ -464,10 +565,12 @@ function makeProblem(){
 }
 function fmt(sec){sec=Math.max(0,Math.round(sec));return Math.floor(sec/60)+":"+("0"+sec%60).slice(-2)}
 function meta(){
-  if(!sess){$("count").textContent=S.by==="time"?S.mins+" minute"+(S.mins===1?"":"s"):S.count+" progression"+(S.count===1?"":"s");}
-  else $("count").textContent=S.by==="time"?"Progression "+sess.list.length+" · "+fmt(S.mins*60-sess.sec)+" left":"Progression "+sess.list.length+" of "+S.count;
-  $("tag").textContent="Level "+S.level+" · "+S.nv+"-note chords";
+  var w=S.type==="rhythm"?"rhythm":"progression",W=w[0].toUpperCase()+w.slice(1);
+  if(!sess){$("count").textContent=S.by==="time"?S.mins+" minute"+(S.mins===1?"":"s"):S.count+" "+w+(S.count===1?"":"s");}
+  else $("count").textContent=S.by==="time"?W+" "+sess.list.length+" · "+fmt(S.mins*60-sess.sec)+" left":W+" "+sess.list.length+" of "+S.count;
+  $("tag").textContent="Level "+S.level+" · "+what();
 }
+function what(){return S.type==="rhythm"?"rhythm, "+(S.meter==="mix"?"3/4 and 4/4":S.meter+"/4"):S.nv+"-note chords"}
 function set(a,b){$("prompt").textContent=a;$("detail").textContent=b||""}
 function pill(i){var p=$("pills").children;for(var k=0;k<p.length;k++){p[k].classList.toggle("on",k===i);p[k].classList.toggle("was",i>=0&&k<i)}}
 function bar(sec){var b=$("bar").firstElementChild;b.style.transition="none";b.style.width="0";if(sec>0){void b.offsetWidth;b.style.transition="width "+sec+"s linear";b.style.width="100%"}}
@@ -477,7 +580,7 @@ function wake(on){try{if(on&&navigator.wakeLock)navigator.wakeLock.request("scre
 function idle(){
   hush();shush();clearTimeout(waitT);clearInterval(tick);wake(false);state="idle";sess=null;P=null;paused=false;inWait=false;shownAt=Date.now();
   view("quiz");$("topBtn").textContent="Settings";$("go").hidden=false;$("go").disabled=false;$("pause").hidden=true;
-  set("Tap anywhere to begin","Each progression plays twice, the answer is spoken and shown, then it plays once more. Nothing to press or look at.");
+  set("Tap anywhere to begin","Each "+(S.type==="rhythm"?"rhythm":"progression")+" plays twice, the answer is spoken and shown, then it plays once more. Nothing to press or look at.");
   pill(-1);bar(0);$("ans").innerHTML="";$("ans").className="ans";meta();
 }
 function begin(){
@@ -492,11 +595,11 @@ function begin(){
 function nextProblem(){
   if(S.by==="time"?sess.sec>=S.mins*60:sess.list.length>=S.count){finish();return}
   P=makeProblem();sess.list.push(P);meta();renderAns($("ans"),P,false);
-  steps=[];if(S.home)steps.push({t:"home"});
+  steps=[];if(S.home&&P.type!=="r")steps.push({t:"home"});
   steps.push({t:"play",pill:0,a:"Listen"},{t:"wait",s:S.gap,pill:0,a:"Listen",b:"It plays again in a moment."},
     {t:"play",pill:1,a:"Listen again"},{t:"wait",s:S.gap,pill:1,a:"Listen again",b:"The answer is next."},
     {t:"show",pill:2,a:"The answer"},{t:"wait",s:1.5,pill:2,a:"The answer"},
-    {t:"play",pill:3,a:"Once more"},{t:"wait",s:S.next,pill:3,a:"Once more",b:"Next progression in a moment."});
+    {t:"play",pill:3,a:"Once more"},{t:"wait",s:S.next,pill:3,a:"Once more",b:"Next one in a moment."});
   cur=0;runStep();
 }
 function runStep(){
@@ -507,9 +610,9 @@ function runStep(){
   else if(st.t==="wait"){pill(st.pill);set(st.a,cur>=5?keyName(P)+(st.b?" · "+st.b:""):st.b);
     if(st.s<=0){adv();return}inWait=true;shownAt=Date.now();bar(st.s);waitT=setTimeout(adv,st.s*1000)}
   else if(st.t==="show"){pill(st.pill);set(st.a,keyName(P));renderAns($("ans"),P,true);
-    var words=P.chs.map(function(c){return labSay(c,P.minor)}).join(", ")+".";
-    if(S.bass)words+=" Bass: "+line(P,"bass").map(function(s){return SAYSYL[s]||s}).join(", ")+".";
-    if(S.sop)words+=" Soprano: "+line(P,"sop").map(function(s){return SAYSYL[s]||s}).join(", ")+".";
+    var words=P.type==="r"?rhythmSay(P):P.chs.map(function(c){return labSay(c,P.minor)}).join(", ")+".";
+    if(P.type!=="r"&&S.bass)words+=" Bass: "+line(P,"bass").map(function(s){return SAYSYL[s]||s}).join(", ")+".";
+    if(P.type!=="r"&&S.sop)words+=" Soprano: "+line(P,"sop").map(function(s){return SAYSYL[s]||s}).join(", ")+".";
     speak(words,function(){if(!paused&&state==="run")adv()})}
 }
 function adv(){clearTimeout(waitT);inWait=false;cur++;runStep()}
@@ -520,7 +623,7 @@ function pause(on){
 }
 function finish(){
   hush();shush();clearTimeout(waitT);clearInterval(tick);wake(false);state="done";
-  var n=sess.list.length;$("sum").textContent=n+" progression"+(n===1?"":"s")+" in "+fmt(sess.sec)+" · Level "+S.level+" · "+S.nv+"-note chords. Tap Play to hear any of them again.";
+  var n=sess.list.length,r=S.type==="rhythm";$("sum").textContent=n+(r?" rhythm":" progression")+(n===1?"":"s")+" in "+fmt(sess.sec)+" · Level "+S.level+" · "+what()+". Tap Play to hear any of them again.";$("tBass").hidden=$("tSop").hidden=r;
   $("topBtn").textContent="Settings";renderList();view("results");
 }
 function renderList(){
@@ -543,16 +646,22 @@ function chips(el,type,name,items,isOn,onChange){
 }
 function test(){audio();hush();chord([48,60,64,67],ctx.currentTime+.05,1.2)}
 function buildSettings(){
-  chips($("sLevel"),"radio","lv",[1,2,3,4,5,6].map(function(n){return{v:n,t:LEVELS[n]}}),function(v){return S.level===v},function(v){S.level=v;save()});
+  var R=S.type==="rhythm",els=document.querySelectorAll("#about .onlyC,#about .onlyR");
+  for(var q=0;q<els.length;q++)els[q].hidden=els[q].classList.contains("onlyR")?!R:R;
+  chips($("sType"),"radio","ty",[{v:"chords",t:"Chord progressions"},{v:"rhythm",t:"Rhythm"}],function(v){return S.type===v},function(v){S.type=v;save();buildSettings()});
+  chips($("sMeter"),"radio","mt",[{v:"4",t:"4/4"},{v:"3",t:"3/4"},{v:"mix",t:"Mix of both"}],function(v){return S.meter===v},function(v){S.meter=v;save()});
+  chips($("sBars"),"radio","br",[1,2,4].map(function(n){return{v:n,t:n+(n===1?" bar":" bars")}}),function(v){return S.bars===v},function(v){S.bars=v;save()});
+  chips($("sSay"),"radio","sy",[{v:"values",t:"Note values (quarter, two eighths, half)"},{v:"count",t:"Counting (one, two and, three e and a)"}],function(v){return S.say===v},function(v){S.say=v;save()});
+  chips($("sLevel"),"radio","lv",[1,2,3,4,5,6].map(function(n){return{v:n,t:(R?LEVELS_R:LEVELS)[n]}}),function(v){return S.level===v},function(v){S.level=v;save()});
   chips($("sNv"),"radio","nv",[{v:4,t:"4 notes (four voices)"},{v:3,t:"3 notes"},{v:2,t:"2 notes (bass and soprano only)"}],function(v){return S.nv===v},function(v){S.nv=v;save()});
   chips($("sKeys"),"radio","k",[{v:"major",t:"Major"},{v:"minor",t:"Minor"},{v:"mix",t:"Mix of both"}],function(v){return S.keys===v},function(v){S.keys=v;save();buildSettings()});
   chips($("sLen"),"radio","ln",[3,4,5,6,7,8].map(function(n){return{v:n,t:String(n)}}),function(v){return S.len===v},function(v){S.len=v;save()});
   chips($("sTempo"),"radio","tp",[{v:"slow",t:"Slow"},{v:"med",t:"Medium"},{v:"fast",t:"Fast"}],function(v){return S.tempo===v},function(v){S.tempo=v;save()});
   chips($("sLines"),"checkbox","li",[{v:"bass",t:"What the bass did, in solfège"},{v:"sop",t:"What the soprano did, in solfège"}],function(v){return S[v]},function(v,on){S[v]=on;save();buildSettings()});
   chips($("sMinor"),"radio","m",[{v:"do",t:"Do-based (Do Re Me Fa Sol Le Te)"},{v:"la",t:"La-based (La Ti Do Re Mi Fa Sol)"}],function(v){return S.minor===v},function(v){S.minor=v;save()});
-  $("fMinor").hidden=S.keys==="major"||!(S.bass||S.sop);
-  chips($("sExtra"),"checkbox","ex",[{v:"home",t:"Sound the home chord before each progression"},{v:"speak",t:"Say the answer aloud"}],function(v){return S[v]},function(v,on){S[v]=on;save()});
-  chips($("sBy"),"radio","by",[{v:"count",t:"A number of progressions"},{v:"time",t:"A length of time"}],function(v){return S.by===v},function(v){S.by=v;save();buildSettings()});
+  $("fMinor").hidden=R||S.keys==="major"||!(S.bass||S.sop);
+  chips($("sExtra"),"checkbox","ex",(R?[{v:"click",t:"Click on every beat while the rhythm plays"}]:[{v:"home",t:"Sound the home chord before each progression"}]).concat([{v:"speak",t:"Say the answer aloud"}]),function(v){return S[v]},function(v,on){S[v]=on;save()});
+  chips($("sBy"),"radio","by",[{v:"count",t:"A number of problems"},{v:"time",t:"A length of time"}],function(v){return S.by===v},function(v){S.by=v;save();buildSettings()});
   $("lCount").hidden=S.by!=="count";$("lMins").hidden=S.by!=="time";
   chips($("sSound"),"radio","snd",[{v:"piano",t:"Piano"},{v:"synth",t:"Synthesizer"}],function(v){return S.sound===v},function(v){S.sound=v;save();test()});
   $("iCount").value=S.count;$("iMins").value=S.mins;$("iGap").value=S.gap;$("iNext").value=S.next;$("iVol").value=S.vol;$("volNum").textContent=S.vol;
