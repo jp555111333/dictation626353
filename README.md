@@ -2,7 +2,7 @@
 
 Hands-free harmonic dictation. Tap once to begin: each chord progression plays on piano twice, the Roman-numeral answer appears (with the bass and soprano lines in solfège if you want them), and it plays one last time. Then the next one starts by itself.
 
-There is also rhythm dictation (choose it under Dictation type in Settings): a bar of clicks counts in, then a rhythm is played on one note, and the answer is spoken and drawn.
+There is also rhythm dictation (choose it under Dictation type in Settings): a bar of clicks counts in, then a rhythm is played on one note, and the answer is spoken and drawn. A third type, chord quality, plays a single chord and names its quality and inversion.
 
 Six levels, from I–IV–V up to Neapolitan and augmented sixths. Two-, three- or four-note chords. Major or minor keys. A session can be a number of progressions or a length of time, and every answer can be reviewed and replayed at the end.
 
