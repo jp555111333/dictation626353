@@ -133,7 +133,7 @@ h1 span{color:var(--rose)}
   <fieldset><legend>Volume</legend><div class="chips"><label>Quiet <input type="range" id="iVol" min="1" max="10" step="1"> Loud &nbsp;(<span id="volNum"></span>)</label></div></fieldset>
   <h2>How it works</h2>
   <p>Tap anywhere to begin, then put the phone down. Each progression is in a new key. It plays once, plays again, the answer is spoken aloud and shown, and it plays one last time while each chord lights up. Then the next one starts by itself. There is no score and nothing to press.</p>
-  <p>A tap anywhere during a silence skips the rest of it. Pause is there if you need it, and a tap anywhere resumes. At the end every progression is listed with its answer, and each can be played again.</p>
+  <p>A tap anywhere skips ahead: during a silence it skips the rest of the silence, and while the music is playing it cuts that playing short and goes straight to the next playing, the answer, or the next problem. Pause is there if you need it, and a tap anywhere resumes. At the end every progression is listed with its answer, and each can be played again.</p>
   <p>The levels build on each other: 1 has only I, IV and V; 2 adds ii, vi and V7; 3 adds inversions and the cadential six-four; 4 adds seventh chords and their inversions; 5 adds secondary dominants; 6 adds borrowed chords, the Neapolitan sixth and augmented sixths. In minor keys level 2 adds III, VI, VII and V7 instead. Most progressions end at home, some end on V, and from level 2 a few end deceptively. Some begin away from the home chord; only those have the home chord sounded first.</p>
   <p>Four-note chords are written in four voices with ordinary voice leading. Three-note chords keep the bass and two upper voices. Two-note chords are the bass and soprano alone, the bare outer voices. The solfège is movable Do, with chromatic syllables (Fi, Le, Ra and so on) where needed.</p>
   <p>Rhythm dictation works the same way. One bar of clicks counts you in, then the rhythm is played on a single piano note, twice, and the answer is spoken and drawn bar by bar before the last playing. Its levels: 1 has quarters, halves and pairs of eighths; 2 adds rests, dotted halves and whole notes; 3 adds the dotted quarter with an eighth, and four sixteenths; 4 adds eighth-and-sixteenth figures, off-beat eighths and syncopation; 5 adds dotted eighth with sixteenth figures; 6 adds triplets and sixteenth rests.</p>
@@ -604,7 +604,7 @@ function nextProblem(){
 }
 function runStep(){
   var st=steps[cur];if(!st){nextProblem();return}
-  inWait=false;bar(0);
+  inWait=false;bar(0);shownAt=Date.now();
   if(st.t==="home"){pill(-1);set("Home chord","This is the key.");homeChord(P,adv)}
   else if(st.t==="play"){pill(st.pill);set(st.a,cur>=5?keyName(P):"");playProg(P,$("ans"),adv)}
   else if(st.t==="wait"){pill(st.pill);set(st.a,cur>=5?keyName(P)+(st.b?" · "+st.b:""):st.b);
@@ -616,6 +616,9 @@ function runStep(){
     speak(words,function(){if(!paused&&state==="run")adv()})}
 }
 function adv(){clearTimeout(waitT);inWait=false;cur++;runStep()}
+/* user asked (28 Dec): a tap while the music (or the spoken answer) is going cuts it short and goes straight to the next playing or the answer */
+function skipPlay(){hush();shush();clearTimeout(waitT);var c=$("ans").querySelectorAll(".col.on");for(var k=0;k<c.length;k++)c[k].classList.remove("on");
+  cur++;while(steps[cur]&&steps[cur].t==="wait")cur++;runStep()}
 function pause(on){
   if(state!=="run")return;paused=on;$("pause").textContent=on?"Resume · tap anywhere":"Pause";
   if(on){hush();shush();clearTimeout(waitT);inWait=false;bar(0);shownAt=Date.now();var c=$("ans").querySelectorAll(".col.on");for(var k=0;k<c.length;k++)c[k].classList.remove("on");set("Paused","Tap anywhere to carry on.")}
@@ -685,13 +688,14 @@ $("tSop").addEventListener("click",function(){S.sop=!S.sop;save();stopReview();r
 $("list").addEventListener("click",function(e){var b=e.target.closest("button[data-i]");if(!b)return;
   var i=+b.dataset.i,was=playing;stopReview();if(was===i)return;
   audio();playing=i;b.textContent="Stop";playProg(sess.list[i],b.closest(".item").querySelector(".ans"),stopReview)});
-/* Rule for all the user's apps: the whole screen is the button. Tap anywhere begins, skips the rest of a silence, or resumes from Pause.
+/* Rule for all the user's apps: the whole screen is the button. Tap anywhere begins, skips the rest of a silence or of a playing, or resumes from Pause.
    Real buttons keep their own jobs, and a tap in the first 0.4 s of a screen or a silence is ignored so a double tap cannot skip twice. */
 function anywhere(){
   if($("quiz").hidden||Date.now()-shownAt<400)return;
   if(state==="idle")begin();
   else if(state==="run"&&paused)pause(false);
   else if(state==="run"&&inWait)adv();
+  else if(state==="run")skipPlay();
 }
 document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("button,a,label,input,select"))return;anywhere()});
 document.addEventListener("keydown",function(e){
