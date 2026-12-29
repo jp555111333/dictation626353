@@ -18,5 +18,9 @@ Open the address, then use Share, "Add to Home Screen". After the first visit it
 ## Privacy
 No sign-in, no tracking, nothing sent anywhere. Only your settings are saved, in your own browser.
 
+## Background playing
+Each problem is made into one sound track and played through an ordinary audio player, so it keeps going with the phone locked or the browser in the background. The lock-screen controls work: play, pause, and next (which skips ahead).
+
 ## Credits
+Spoken answers (`voice.js`) were made with the Piper speech system and its LibriTTS voice (Creative Commons Attribution 4.0).
 Piano notes (`piano.js`) are recordings from the Fluid R3 GM soundfont, Creative Commons Attribution 3.0, pre-rendered by the midi-js-soundfonts project (github.com/gleitz/midi-js-soundfonts).
