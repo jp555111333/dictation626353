@@ -142,9 +142,9 @@ h1 span{color:var(--rose)}
   <fieldset class="onlyC"><legend>Notes in each chord</legend><div class="chips" id="sNv"></div></fieldset>
   <fieldset class="onlyC onlyN"><legend>Key</legend><div class="chips" id="sKeys"></div></fieldset>
   <fieldset class="onlyC"><legend>Chords in each progression</legend><div class="chips" id="sLen"></div></fieldset>
-  <fieldset class="onlyN"><legend>Tonicization patterns in the draw</legend><div class="row" style="margin-bottom:8px"><button type="button" class="btn small" id="nCadAll">Select all</button><button type="button" class="btn small" id="nCadOne">Deselect all but one</button></div><div class="chips" id="sNCad"></div></fieldset>
-  <fieldset class="onlyN"><legend>Notes in the draw (scale steps)</legend><div class="row" style="margin-bottom:8px"><button type="button" class="btn small" id="nNoteAll">Select all</button><button type="button" class="btn small" id="nNoteTwo">Deselect all but two</button></div><div class="chips" id="sNNote"></div></fieldset>
-  <fieldset><legend>Times it plays before the answer</legend><div class="chips" id="sReps"></div></fieldset>
+  <fieldset class="onlyN"><legend>Tonicization pattern</legend><div class="row" style="margin-bottom:8px"><button type="button" class="btn small" id="nCadAll">Select all</button><button type="button" class="btn small" id="nCadOne">Deselect all but one</button></div><div class="chips" id="sNCad"></div></fieldset>
+  <fieldset class="onlyN"><legend>Notes</legend><div class="row" style="margin-bottom:8px"><button type="button" class="btn small" id="nNoteAll">Select all</button><button type="button" class="btn small" id="nNoteTwo">Deselect all but two</button></div><div class="chips" id="sNNote"></div></fieldset>
+  <fieldset><legend>Play times</legend><div class="chips" id="sReps"></div></fieldset>
   <fieldset><legend>Tempo</legend><div class="chips" id="sTempo"></div></fieldset>
   <fieldset class="onlyC"><legend>The answer also shows</legend><div class="chips" id="sLines"></div></fieldset>
   <fieldset id="fMinor"><legend>Minor syllables</legend><div class="chips" id="sMinor"></div></fieldset>
@@ -159,7 +159,7 @@ h1 span{color:var(--rose)}
   <p>A tap anywhere skips ahead: during a silence it skips the rest of the silence, and while the music is playing it cuts that playing short and goes straight to the next playing, the answer, or the next problem. Pause is there if you need it, and a tap anywhere resumes. At the end every progression is listed with its answer, and each can be played again.</p>
   <p>The levels build on each other: 1 has only I, IV and V; 2 adds ii, vi and V7; 3 adds inversions and the cadential six-four; 4 adds seventh chords and their inversions; 5 adds secondary dominants; 6 adds borrowed chords, the Neapolitan sixth and augmented sixths. In minor keys level 2 adds III, VI, VII and V7 instead. Most progressions end at home, some end on V, and from level 2 a few end deceptively. Some begin away from the home chord; only those have the home chord sounded first.</p>
   <p>Four-note chords are written in four voices with ordinary voice leading. Three-note chords keep the bass and two upper voices. Two-note chords are the bass and soprano alone, the bare outer voices. The solfège is movable Do, with chromatic syllables (Fi, Le, Ra and so on) where needed.</p>
-  <p>Rhythm dictation works the same way. One bar of clicks counts you in, then the rhythm is played on a single piano note, and the answer is spoken and drawn bar by bar before the last playing. Two settings shape it separately. Note values says which notes are in play (down to quarters, eighths or sixteenths, with or without triplets). Difficulty says how they are placed: 1 has every note landing squarely; 2 adds rests on the beat and dotted halves; 3 adds dotted notes and off-beat entries after a rest; 4 adds syncopation and ties inside the half bar; 5 adds ties across the middle of the bar and off-beat rests; 6 adds ties across the bar line. So a rhythm of only halves, quarters and eighths can still be hard.</p>
+  <p>Rhythm dictation works the same way. One bar of clicks counts you in, then the rhythm is played on a single piano note, and the answer is spoken and drawn bar by bar before the last playing. Two settings shape it separately. Note values says which notes are in play (down to quarters, eighths or sixteenths, with or without triplets). Difficulty says how they are placed: 1 has every note landing squarely; 2 adds rests on the beat and dotted halves; 3 adds dotted notes and off-beat entries after a rest; 4 adds syncopation and ties inside the half bar; 5 adds ties across the middle of the bar and off-beat rests; 6 adds ties across the bar line. So a rhythm of only halves, quarters and eighths can still be hard. The meter can be 4/4, 3/4 or 6/8. In 6/8 the beat is the dotted quarter, the count-in is six eighth clicks, the notes go down to eighths at least, and there are no triplets.</p>
   <p>Chord quality works the same way with a single chord: it plays twice, its quality is spoken and shown together with a keyboard picture of its notes, and it plays once more. Its levels: 1 has major and minor triads; 2 adds diminished and augmented; 3 adds inversions of triads; 4 adds dominant, major and minor sevenths; 5 adds half-diminished and diminished sevenths; 6 adds inversions of seventh chords. The augmented triad and the diminished seventh are never inverted, because their inversions sound the same. With the notes spread out, the upper notes are shuffled so that any note of the chord may be on top: only the bass tells you the inversion.</p>
   <p>Solfège note is the Solfège Ear Trainer's quiz with nothing to press. A tonicization tells your ear where home is, then one note sounds. That pair plays twice, the note's syllable is spoken and shown with the key, and the pair plays once more. Tick the tonicization patterns and the scale steps you want in the draw; each question picks one of each at random in a new key. In minor keys the notes come from the natural minor scale, while the dominant chords keep the raised seventh. High Do is spoken as "Do".</p>
   <p>Tick more than one dictation type and each question is one of them, picked at random (never the same one three times running). Each game keeps its own settings, and the one Level number is used by all of them: the chord level, the rhythm difficulty and the chord-quality level. Solfège note has no level.</p>
@@ -388,17 +388,21 @@ function syl(o,la){var d=o.d,a=o.a;if(la){d=(o.d+5)%7;a=norm(o.s+9-MAJ[d])}retur
    3 sixteenth; triplets optional) and the difficulty D, which is about where notes fall, not which notes they are:
    1 every note lands squarely · 2 rests on the beat, dotted halves · 3 dotted notes, off-beat entries after a rest ·
    4 syncopation and ties inside the half bar · 5 ties across the middle of the bar, off-beat rests · 6 ties across bar lines. */
-function rLevel(q,m){return q===0?0:(m===4&&q===24)?1:q%12===0?2:q%6===0?3:4} /* metric weight of a position: smaller is stronger */
-function rCross(p,len,m){var B=m*12,c=9;for(var q=p+3;q<p+len;q+=3){var l=rLevel(q%B,m);if(l<c)c=l}return c} /* strongest position a note is held through */
+/* m is the meter: 3 or 4 = that many quarter beats; 6 = 6/8, two dotted-quarter beats of 18 ticks (compound, user asked 1 Jan) */
+function rB(m){return m===6?36:m*12}
+function rBt(m){return m===6?18:12}
+function rLevel(q,m){if(m===6)return q===0?0:q===18?2:q%6===0?3:4;return q===0?0:(m===4&&q===24)?1:q%12===0?2:q%6===0?3:4} /* metric weight of a position: smaller is stronger */
+function rCross(p,len,m){var B=rB(m),c=9;for(var q=p+3;q<p+len;q+=3){var l=rLevel(q%B,m);if(l<c)c=l}return c} /* strongest position a note is held through */
 function genRhythm(D,meter,nb,unit,trip){
-  var B=meter*12,T=nb*B,best=null;
+  var B=rB(meter),bt=rBt(meter),C=meter===6,T=nb*B,best=null;
   for(var t=0;t<150;t++){
-    var ev=[],p=0,tail=Math.random()<.5?24:12,end=T-tail,prevRest=false,sync=0,bs={},f={},run=0; /* always finishes on a plain quarter or half, on a beat */
+    var ev=[],p=0,tail=C?(nb>1&&Math.random()<.3?36:18):Math.random()<.5?24:12,end=T-tail,prevRest=false,sync=0,bs={},f={},run=0; /* always finishes on a plain quarter or half, on a beat */
     while(p<end){
       var q=p%B,bar=Math.floor(p/B),lv=rLevel(q,meter),room=end-p,toBar=B-q,opts=[],tot=0,L;
       var add=function(o,w){opts.push([o,w]);tot+=w};
-      for(L=unit;L<=48&&L<=room;L+=unit){
-        var base=L===12||L===24||(L===6&&unit<=6)||(L===3&&unit===3),longv=(L===48&&q===0&&meter===4)||(L===36&&D>=2),dotted=D>=3&&((L===18&&unit<=6)||(L===9&&unit===3));
+      for(L=unit;L<=(C?36:48)&&L<=room;L+=unit){
+        var base=C?(L===18&&q%18===0)||L===12||L===6||(L===3&&unit===3):L===12||L===24||(L===6&&unit<=6)||(L===3&&unit===3),
+            longv=C?L===36&&q===0:(L===48&&q===0&&meter===4)||(L===36&&D>=2),dotted=D>=3&&((L===18&&unit<=6&&!C)||(L===9&&unit===3));
         if(D<4&&!(base||longv||dotted))continue;
         if(L>toBar&&D<6)continue;
         var c=rCross(q,L,meter),sy=c<lv;
@@ -408,19 +412,19 @@ function genRhythm(D,meter,nb,unit,trip){
         if(L>=36)w*=.5;else if(L===24&&unit<12)w*=.5;else if(L>24)w*=.4;
         if(sy)w*=D>=5?3:2.4;
         if(L>toBar)w*=2;
-        add({len:L,sy:sy,c:c,odd:!(base||longv||dotted),dot:dotted||L===36},w);
+        add({len:L,sy:sy,c:c,odd:!(base||longv||dotted),dot:dotted||(L===36&&!C)},w);
       }
-      if(trip&&q%12===0&&room>=12)add({len:12,trip:1},1.3);
+      if(trip&&!C&&q%12===0&&room>=12)add({len:12,trip:1},1.3);
       if(D>=2&&!prevRest&&!(p===0&&D<5)){
-        if(q%12===0){add({len:12,rest:1},.7);if(room>=24&&toBar>=24&&(meter===3||q%24===0))add({len:24,rest:1},.3);
-          if(D>=3&&unit<=6&&room>=12)add({len:6,rest:1,small:1},D===3?1.2:.8);
-          if(D>=4&&unit===3&&room>=12)add({len:3,rest:1,small:1},.5)}
+        if(q%bt===0){add({len:bt,rest:1},.7);if(!C&&room>=24&&toBar>=24&&(meter===3||q%24===0))add({len:24,rest:1},.3);
+          if(D>=3&&unit<=6&&room>=bt)add({len:6,rest:1,small:1},D===3?1.2:.8);
+          if(D>=4&&unit===3&&room>=bt)add({len:3,rest:1,small:1},.5)}
         else if(D>=5)add({len:Math.min(unit,room),rest:1,off:1},.7);
       }
       var r=Math.random()*tot,o=opts[0][0];for(var i=0;i<opts.length;i++){r-=opts[i][1];if(r<=0){o=opts[i][0];break}}
       ev.push(o.trip?{p:p,len:12,trip:1}:o.rest?{p:p,len:o.len,rest:1}:{p:p,len:o.len});
       if(o.sy){sync++;bs[bar]=(bs[bar]||0)+1}
-      if(o.rest||o.len===36)f.two=1;if(o.dot&&o.len!==36||o.small)f.three=1;if(o.sy||o.odd)f.four=1;if((o.sy&&o.c<=1)||o.off)f.five=1;if(!o.rest&&o.len>toBar)f.six=1;
+      if(o.rest||(o.len===36&&!C))f.two=1;if(o.dot&&o.len!==36||o.small)f.three=1;if(o.sy||o.odd)f.four=1;if((o.sy&&o.c<=1)||o.off)f.five=1;if(!o.rest&&o.len>toBar)f.six=1;
       prevRest=!!o.rest;p+=o.len;
     }
     ev.push({p:end,len:tail});
@@ -431,7 +435,13 @@ function genRhythm(D,meter,nb,unit,trip){
 }
 /* how a stretch starting at q (inside one bar) is written: the longest ordinary value that keeps the beats readable; the rest is tied on */
 function rTake(q,r,rest,m){
-  var B=m*12,o=q%12,c,i;
+  var B=rB(m),o=q%12,c,i;
+  if(m===6){o=q%18;
+    if(o===0){c=rest?[18,6,3]:[q===0?36:0,18,12,9,6,3];for(i=0;i<c.length;i++)if(c[i]&&c[i]<=r)return c[i]}
+    if(o===6){if(!rest){if(r>=12)return 12;if(r>=9)return 9}return r>=6?6:3}
+    if(o===12)return r>=6?6:3;
+    if(!rest&&(o===3||o===9)&&r>=9)return 9;
+    return 3}
   if(o===0){
     c=rest?[0,0,(m===3||q%24===0)?24:0,0,12,0,6,3]:[(m===4&&q===0)?48:0,(m===4?q<=12:q===0)?36:0,24,(m===4&&q===12)?0:18,12,9,6,3];
     for(i=0;i<c.length;i++)if(c[i]&&c[i]<=r&&q+c[i]<=B)return c[i]}
@@ -441,7 +451,7 @@ function rTake(q,r,rest,m){
 }
 /* events -> bars of written pieces {q, len, rest, trip, on (a new attack), tie (tied to the next piece)} */
 function rPieces(ev,meter,nb){
-  var B=meter*12,bars=[],i;for(i=0;i<nb;i++)bars.push([]);
+  var B=rB(meter),bars=[],i;for(i=0;i<nb;i++)bars.push([]);
   ev.forEach(function(e){
     if(e.trip){for(var k=0;k<3;k++)bars[Math.floor(e.p/B)].push({q:e.p%B+k*4,len:4,trip:1,on:1,rest:0,tie:0});return}
     var p=e.p,r=e.len,first=true;
@@ -449,21 +459,23 @@ function rPieces(ev,meter,nb){
       bars[b].push({q:q,len:L,rest:e.rest?1:0,trip:0,on:first&&!e.rest?1:0,tie:r>L&&!e.rest?1:0});first=false;p+=L;r-=L}});
   return bars;
 }
-var RNAME={48:"whole",36:"dotted half",24:"half",18:"dotted quarter",12:"quarter",9:"dotted eighth",6:"eighth",3:"sixteenth"},RREST={24:"half rest",12:"quarter rest",6:"eighth rest",3:"sixteenth rest"};
+var RNAME={48:"whole",36:"dotted half",24:"half",18:"dotted quarter",12:"quarter",9:"dotted eighth",6:"eighth",3:"sixteenth"},RREST={24:"half rest",18:"dotted quarter rest",12:"quarter rest",6:"eighth rest",3:"sixteenth rest"};
 var RCOMBO={"6,6":"two eighths","3,3,3,3":"four sixteenths","6,3,3":"eighth, two sixteenths","3,3,6":"two sixteenths, eighth","r6,6":"eighth rest, eighth","9,3":"dotted eighth, sixteenth","3,9":"sixteenth, dotted eighth","3,6,3":"sixteenth, eighth, sixteenth","r3,3,3,3":"sixteenth rest, three sixteenths","4,4,4":"triplet"};
 /* one bar in words: whole-beat figures get their usual name, anything else is named note by note with "tied to" */
-function rWords(bar,tiedIn){
+var RCOMBO6={"6,6,6":"three eighths","12,6":"quarter, eighth","6,12":"eighth, quarter","3,3,3,3,3,3":"six sixteenths"};
+function rWords(bar,tiedIn,m){var bt=rBt(m),TB=m===6?RCOMBO6:RCOMBO;
   var out=[],i=0;
   while(i<bar.length){var x=bar[i];
-    if(x.q%12===0&&!(i?bar[i-1].tie:tiedIn)){var j=i,sig=[],ok=true;
-      while(j<bar.length&&bar[j].q<x.q+12){sig.push((bar[j].rest?"r":"")+bar[j].len);if(bar[j].tie)ok=false;j++}
-      if(ok&&bar[j-1].q+bar[j-1].len===x.q+12&&RCOMBO[sig.join()]){out.push(RCOMBO[sig.join()]);i=j;continue}}
+    if(x.q%bt===0&&!(i?bar[i-1].tie:tiedIn)){var j=i,sig=[],ok=true;
+      while(j<bar.length&&bar[j].q<x.q+bt){sig.push((bar[j].rest?"r":"")+bar[j].len);if(bar[j].tie)ok=false;j++}
+      if(ok&&bar[j-1].q+bar[j-1].len===x.q+bt&&TB[sig.join()]){out.push(TB[sig.join()]);i=j;continue}}
     out.push(x.rest?RREST[x.len]:RNAME[x.len]);if(x.tie)out.push("tied to");i++}
   return out;
 }
-function rCountWords(bar){var out=[],N=["one","two","three","four"];
-  bar.forEach(function(x){var o=x.q%12,b=Math.floor(x.q/12);
-    if(x.rest){if(o===0)for(var k=0;k<Math.max(1,x.len/12);k++)out.push("rest")}
+function rCountWords(bar,m){var out=[],N=["one","two","three","four","five","six"];
+  bar.forEach(function(x){var o=x.q%12,b=Math.floor(x.q/12),k;
+    if(m===6){if(x.rest){if(x.q%18===0)out.push("rest")}else if(x.on)out.push(x.q%6===0?N[x.q/6]:"and");return}
+    if(x.rest){if(o===0)for(k=0;k<Math.max(1,x.len/12);k++)out.push("rest")}
     else if(x.on)out.push({0:N[b],3:"ee",6:"and",9:"uh",4:"trip",8:"let"}[o])});
   return out}
 /* Chord quality identification: one chord, name its quality (and from level 3 its inversion). id, name, intervals, level. */
@@ -498,7 +510,7 @@ function genQuality(level,prev,open){
   }
   return{type:"q",q:q,inv:inv,pc:pc,p:p,ti:ti,sig:sig};
 }
-if(typeof module!=="undefined")module.exports={VOC:VOC,gen:gen,voice:voice,syl:syl,trans:trans,cands:cands,genRhythm:genRhythm,rPieces:rPieces,rWords:rWords,rCountWords:rCountWords,rLevel:rLevel,rCross:rCross,RNAME:RNAME,RREST:RREST,QC:QC,genQuality:genQuality};
+if(typeof module!=="undefined")module.exports={VOC:VOC,gen:gen,voice:voice,syl:syl,trans:trans,cands:cands,genRhythm:genRhythm,rPieces:rPieces,rWords:rWords,rCountWords:rCountWords,rLevel:rLevel,rCross:rCross,rB:rB,rBt:rBt,RNAME:RNAME,RREST:RREST,QC:QC,genQuality:genQuality};
 /*END ENGINE*/
 </script>
 <script>
@@ -508,7 +520,8 @@ if(typeof document==="undefined")return;
 var $=function(id){return document.getElementById(id)};
 var KEYS=["C","D♭","D","E♭","E","F","F♯","G","A♭","A","B♭","B"],MINKEYS=["C","C♯","D","E♭","E","F","F♯","G","G♯","A","B♭","B"];
 var LEVELS_R=["","1 · plain: every note lands squarely","2 · adds rests on the beat and dotted halves","3 · adds dotted notes and off-beat entries after a rest","4 · adds syncopation and ties inside the half bar","5 · adds ties across the middle of the bar and off-beat rests","6 · adds ties across the bar line"];
-var BPM={slow:60,med:76,fast:96},HOLD={slow:3,med:2.2,fast:1.5};
+var BPM={slow:60,med:76,fast:96},BPM6={slow:44,med:56,fast:72}, /* 6/8 counts the dotted quarter */
+    HOLD={slow:3,med:2.2,fast:1.5};
 var LEVELS_Q=["","1 · major and minor triads","2 · adds diminished and augmented triads","3 · adds inversions of triads","4 · adds dominant, major and minor sevenths","5 · adds half-diminished and diminished sevenths","6 · adds inversions of seventh chords"];
 var INVS=["root position","first inversion","second inversion","third inversion"],LETTERS="CDEFGAB",NATS=[0,2,4,5,7,9,11];
 var LEVELS=["","1 · I, IV and V","2 · adds ii, vi and V7","3 · adds inversions and the cadential six-four","4 · adds seventh chords and their inversions","5 · adds secondary dominants","6 · adds borrowed chords, Neapolitan and augmented sixths"];
@@ -569,7 +582,7 @@ try{var sv=JSON.parse(localStorage.getItem("progression-trainer-settings"));if(s
     if(!Array.isArray(a)||!Array.isArray(c)){try{e=JSON.parse(localStorage.getItem("solfege-ear-settings"))||{}}catch(x){e={}} /* first time: start from the Solfège Ear Trainer's own choices, if it has been used on this device */
       if(!Array.isArray(a))a=e.notes;if(!Array.isArray(c))c=e.cads}
     if(Array.isArray(a)){a=[0,1,2,3,4,5,6,7].filter(function(n){return a.indexOf(n)>=0});if(a.length>=2)S.nNotes=a}
-    if(Array.isArray(c)){c=Object.keys(CADS).filter(function(k){return c.indexOf(k)>=0});if(c.length)S.nCads=c}})();S.arp=!!sv.arp;if(sv.meter==="3"||sv.meter==="mix")S.meter=sv.meter;if([1,3,4,6,8].indexOf(sv.bars)>=0)S.bars=sv.bars;if(sv.rv==="q"||sv.rv==="s")S.rv=sv.rv;S.trip=!!sv.trip;S.open=!!sv.open;S.reps=int(sv.reps,1,4,2);if(sv.say==="count")S.say="count";S.click=sv.click!==false}}catch(e){}
+    if(Array.isArray(c)){c=Object.keys(CADS).filter(function(k){return c.indexOf(k)>=0});if(c.length)S.nCads=c}})();S.arp=!!sv.arp;if(sv.meter==="3"||sv.meter==="mix"||sv.meter==="6")S.meter=sv.meter;if([1,3,4,6,8].indexOf(sv.bars)>=0)S.bars=sv.bars;if(sv.rv==="q"||sv.rv==="s")S.rv=sv.rv;S.trip=!!sv.trip;S.open=!!sv.open;S.reps=int(sv.reps,1,4,2);if(sv.say==="count")S.say="count";S.click=sv.click!==false}}catch(e){}
 function save(){try{S.v=4;localStorage.setItem("progression-trainer-settings",JSON.stringify(S))}catch(e){}}
 
 /* ---------- sound (same piano as the Solfège Ear Trainer) ---------- */
@@ -614,7 +627,7 @@ function hush(){live.forEach(function(o){try{o.stop()}catch(e){}});live=[];timer
 function later(fn,sec){timers.push(setTimeout(fn,sec*1000))}
 /* one chord: the outer voices sit a little forward so the bass and soprano lines can be followed */
 function chord(p,t,d){var n=p.length;p.forEach(function(m,i){tone(m,t,d,n===1?.5:i===0?.3:i===n-1?.32:.22)})}
-function click(t,acc){if(dry)return;var o=ctx.createOscillator(),g=ctx.createGain();o.type="square";o.frequency.value=acc?1500:1000;
+function click(t,acc){if(dry)return;var o=ctx.createOscillator(),g=ctx.createGain();o.type="square";o.frequency.value=acc===1?1250:acc?1500:1000; /* true = downbeat, 1 = another main beat, false = the rest */
   g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(acc?.2:.13,t+.002);g.gain.exponentialRampToValueAtTime(.0001,t+.05);
   o.connect(g);g.connect(master);o.start(t);o.stop(t+.07);live.push(o)}
 /* Scheduling. Each of these puts notes on the current audio context starting at t0 and returns how long it lasts
@@ -629,13 +642,15 @@ function schedPlay(P,t0){
     t+=.35;tone(P.midi,t,1.6,.55);
     return{dur:t-t0+2.05,marks:[[t-t0,0]]}}
   if(P.type==="r"){ /* one bar of clicks counts in, then the rhythm on a single piano note */
-    var bt=60/P.bpm,m=P.meter;for(i=0;i<m;i++)click(t0+i*bt,i===0);
-    P.bars.forEach(function(bar,b){var st=t0+(m+b*m)*bt;
-      if(S.click)for(var k=0;k<m;k++)click(st+k*bt,k===0);
-      marks.push([(m+b*m)*bt,b])});
-    var t1=t0+m*bt,note=function(tk,len){tone(72,t1+tk/12*bt,Math.max(.12,len/12*bt*.88),.5)};
-    P.ev.forEach(function(e){if(e.rest)return;if(e.trip)for(var k=0;k<3;k++)note(e.p+k*4,4);else note(e.p,e.len)});
-    return{dur:m*(P.bars.length+1)*bt+.35,marks:marks}}
+    var m=P.meter,bt=rBt(m),B=rB(m),tk=60/P.bpm/bt,barS=B*tk,k;
+    if(m===6)for(k=0;k<6;k++)click(t0+k*6*tk,k===0?true:k===3?1:false); /* 6/8 is counted in by its six eighths */
+    else for(k=0;k<m;k++)click(t0+k*12*tk,k===0);
+    P.bars.forEach(function(bar,b){var st=t0+barS*(b+1);
+      if(S.click)for(var j=0;j<B/bt;j++)click(st+j*bt*tk,j===0?true:m===6?1:false);
+      marks.push([barS*(b+1),b])});
+    var t1=t0+barS,note=function(p,len){tone(72,t1+p*tk,Math.max(.12,len*tk*.88),.5)};
+    P.ev.forEach(function(e){if(e.rest)return;if(e.trip)for(var j=0;j<3;j++)note(e.p+j*4,4);else note(e.p,e.len)});
+    return{dur:barS*(P.bars.length+1)+.35,marks:marks}}
   if(P.type==="q"){ /* one chord, held; optionally followed by its notes one at a time from the bottom */
     var d=HOLD[S.tempo],end=d+.3;chord(P.p,t0,d);
     if(S.arp){P.p.forEach(function(mm,k){tone(mm,t0+d+.35+k*.5,k===P.p.length-1?1.2:.45,.42)});end=d+.35+P.p.length*.5+.9}
@@ -677,7 +692,7 @@ function sayTokens(P){
   if(P.type==="r"){
     if(S.meter==="mix")t.push("In "+ORD[P.meter-1],.35);
     P.bars.forEach(function(bar,b){if(b)t.push(.4);if(P.bars.length>1)t.push("Bar "+ORD[b],.2);
-      list(S.say==="count"?rCountWords(bar):rWords(bar,b>0&&tiedOut(P.bars[b-1])),S.say==="count"?.05:.14)});
+      list(S.say==="count"?rCountWords(bar,P.meter):rWords(bar,b>0&&tiedOut(P.bars[b-1]),P.meter),S.say==="count"?.05:.14)});
     return t}
   list(P.chs.map(function(c){return labSay(c,P.minor)}),.14);
   if(S.bass){t.push(.45,"Bass",.2);list(line(P,"bass").map(function(x){return SAYSYL[x]||x}),.06)}
@@ -697,7 +712,7 @@ function vocab(){ /* every clip name the app can ask for; used to build voice.js
   var v={},add=function(x){v[x]=1};
   ["maj","min"].forEach(function(m){Object.keys(VOC[m]).forEach(function(id){add(labSay(VOC[m][id],m==="min"))})});
   Object.keys(SAYSYL).forEach(function(k){add(SAYSYL[k])});["Bass","Soprano","In three","In four","ee","and","uh","trip","let","rest"].forEach(add);
-  ORD.forEach(function(o){add(o);add("Bar "+o)});[RNAME,RREST,RCOMBO].forEach(function(o){Object.keys(o).forEach(function(k){add(o[k])})});add("tied to");QC.forEach(function(q){add(q[1])});INVS.forEach(add);
+  ORD.forEach(function(o){add(o);add("Bar "+o)});[RNAME,RREST,RCOMBO,RCOMBO6].forEach(function(o){Object.keys(o).forEach(function(k){add(o[k])})});add("tied to");QC.forEach(function(q){add(q[1])});INVS.forEach(add);
   return Object.keys(v);
 }
 
@@ -720,15 +735,16 @@ function beams(run,T){
   return h;
 }
 function barSVG(P,b){
-  var BW=P.ev.some(function(e){return e.len%6!==0})?64:46,pad=12,m=P.meter,W=pad*2+m*BW,Y=40,T=13,k,bar=P.bars[b],run=[],rb=-1; /* wider beats when there are sixteenths */
+  var BW=P.ev.some(function(e){return e.len%6!==0})?64:46,pad=12,m=P.meter,bt=rBt(m),W=pad*2+rB(m)/12*BW,Y=40,T=13,k,bar=P.bars[b],run=[],rb=-1; /* wider beats when there are sixteenths */
   function X(q){return pad+8+q/12*BW}
   function arc(x1,x2){return'<path d="M'+x1+" "+(Y+6)+"Q"+(x1+x2)/2+" "+(Y+15)+" "+x2+" "+(Y+6)+'" fill="none" stroke="currentColor" stroke-width="1.4"/>'}
   var h='<svg viewBox="0 0 '+W+' 66" class="rh" role="img" aria-label="'+esc(barSay(P,b))+'"><line x1="2" y1="'+Y+'" x2="'+(W-2)+'" y2="'+Y+'" stroke="currentColor" stroke-width="1" opacity=".22"/>';
   function flush(){h+=beams(run,T);run=[]}
   if(b>0&&tiedOut(P.bars[b-1])&&bar.length)h+=arc(3,X(bar[0].q)-3);
-  bar.forEach(function(x,i){var x0=X(x.q),d=x.len,beat=Math.floor(x.q/12);
+  bar.forEach(function(x,i){var x0=X(x.q),d=x.len,beat=Math.floor(x.q/bt);
     if(x.rest){flush();
-      if(d===12)h+='<path d="M'+(x0-1)+" "+(Y-21)+'l5 7l-5 6l5 7q-7 -2 -4 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>';
+      if(d===18)h+='<circle cx="'+(x0+9)+'" cy="'+(Y-9)+'" r="1.5" fill="currentColor"/>';
+      if(d===12||d===18)h+='<path d="M'+(x0-1)+" "+(Y-21)+'l5 7l-5 6l5 7q-7 -2 -4 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>';
       else if(d===24)h+='<rect x="'+(x0-3)+'" y="'+(Y-6)+'" width="13" height="6" fill="currentColor"/>';
       else{for(k=0;k<(d===3?2:1);k++)h+='<circle cx="'+(x0-1)+'" cy="'+(Y-11+k*7)+'" r="2.1" fill="currentColor"/><path d="M'+(x0-1)+" "+(Y-10+k*7)+'q4 0 6 -3" fill="none" stroke="currentColor" stroke-width="1.3"/>';
         h+='<line x1="'+(x0+5.3)+'" y1="'+(Y-14)+'" x2="'+(x0+1)+'" y2="'+(Y+8)+'" stroke="currentColor" stroke-width="1.3"/>'}
@@ -740,12 +756,12 @@ function barSVG(P,b){
     if(x.tie)h+=arc(x0+3,i+1<bar.length?X(bar[i+1].q)-3:W-4);
   });
   flush();
-  for(k=0;k<m;k++)h+='<text x="'+X(k*12)+'" y="63" font-size="8" text-anchor="middle" fill="currentColor" opacity=".55">'+(k+1)+"</text>";
+  for(k=0;k<m;k++)h+='<text x="'+X(k*(m===6?6:12))+'" y="63" font-size="8" text-anchor="middle" fill="currentColor" opacity=".55">'+(k+1)+"</text>";
   h+='<line x1="'+(W-2)+'" y1="'+(T+6)+'" x2="'+(W-2)+'" y2="'+(Y+10)+'" stroke="currentColor" stroke-width="'+(b===P.bars.length-1?3:1.2)+'"/>';
   return h+"</svg>";
 }
 var ORD=["one","two","three","four","five","six","seven","eight"];
-function barSay(P,b){return rWords(P.bars[b],b>0&&tiedOut(P.bars[b-1])).join(", ")}
+function barSay(P,b){return rWords(P.bars[b],b>0&&tiedOut(P.bars[b-1]),P.meter).join(", ")}
 function renderR(el,P,shown){
   el.innerHTML=P.bars.map(function(_,b){return'<div class="col bar" data-i="'+b+'">'+(shown?barSVG(P,b):'<span class="rn q">?</span>')+"</div>"}).join("");
   el.className="ans rhy";el.style.setProperty("--n",1);
@@ -786,7 +802,7 @@ function renderAns(el,P,shown){
     '<span class="rn'+(shown?"":" q")+'">'+(shown?labHTML(c.lab):"?")+"</span>"+(bas?'<span class="bas">'+bas[i]+"</span>":"")+"</div>"});
   var n=P.chs.length;el.innerHTML=h;el.className="ans"+(n===5||n===6?" many":"");el.style.setProperty("--n",n<=6?n:Math.ceil(n/2));
 }
-function keyName(P){if(P.type==="n")return P.key+": "+nSyls(P)[0]+" is "+P.name+", so "+nLabel(P)+" is "+P.letter;if(P.type==="r")return P.meter+"/4 time";if(P.type==="q")return qSub(P);return(P.minor?MINKEYS:KEYS)[P.pc]+(P.minor?" minor":" major")}
+function keyName(P){if(P.type==="n")return P.key+": "+nSyls(P)[0]+" is "+P.name+", so "+nLabel(P)+" is "+P.letter;if(P.type==="r")return P.meter===6?"6/8 time":P.meter+"/4 time";if(P.type==="q")return qSub(P);return(P.minor?MINKEYS:KEYS)[P.pc]+(P.minor?" minor":" major")}
 
 /* ---------- a session ---------- */
 var state="idle",sess=null,P=null,paused=false,shownAt=0,lastIds=null,lastPc=-1,wakeLock=null;
@@ -796,9 +812,9 @@ function makeProblem(){
     do{T=S.mix[Math.floor(Math.random()*S.mix.length)]}while(T===mixLast[0]&&T===mixLast[1]);mixLast=[T,mixLast[0]]}
   if(T==="note"){var N=genNote(lastN);lastN=N;return N}
   if(T==="quality"){var Q=genQuality(S.level,lastQ,S.open);Q.level=S.level;lastQ=Q;return Q}
-  if(T==="rhythm"){var m=S.meter==="mix"?(Math.random()<.5?3:4):+S.meter,ev,sig,n=0;
-    do{ev=genRhythm(S.level,m,S.bars,{q:12,e:6,s:3}[S.rv],S.trip);sig=m+JSON.stringify(ev)}while(sig===lastR&&++n<8);
-    lastR=sig;return{type:"r",meter:m,ev:ev,bars:rPieces(ev,m,S.bars),bpm:BPM[S.tempo]}}
+  if(T==="rhythm"){var m=S.meter==="mix"?(Math.random()<.5?3:4):+S.meter,ev,sig,n=0,unit=m===6?(S.rv==="s"?3:6):{q:12,e:6,s:3}[S.rv]; /* 6/8 always goes down to eighths at least */
+    do{ev=genRhythm(S.level,m,S.bars,unit,S.trip);sig=m+JSON.stringify(ev)}while(sig===lastR&&++n<8);
+    lastR=sig;return{type:"r",meter:m,ev:ev,bars:rPieces(ev,m,S.bars),bpm:(m===6?BPM6:BPM)[S.tempo]}}
   var minor=S.keys==="minor"||(S.keys==="mix"&&Math.random()<.5),pc,ids,v=null,tries=0;
   do{pc=Math.floor(Math.random()*12)}while(pc===lastPc);
   do{ids=gen(S.level,minor,S.len,lastIds);v=ids&&voice(ids.map(function(id){return VOC[minor?"min":"maj"][id]}),pc,S.nv)}while((!v||v.cost>250)&&++tries<12);
@@ -814,7 +830,7 @@ function meta(){
 }
 var NOUN={chords:"progression",rhythm:"rhythm",quality:"chord",note:"note",mix:"problem"};
 function tagText(){if(S.type==="mix")return"Level "+S.level+" · mix of "+S.mix.length+" games";return(S.type==="note"?"":"Level "+S.level+" · ")+what()}
-function what(){return S.type==="note"?"solfège note, "+(S.keys==="mix"?"major and minor":S.keys):S.type==="quality"?"chord quality":S.type==="rhythm"?"rhythm, "+(S.meter==="mix"?"3/4 and 4/4":S.meter+"/4"):S.nv+"-note chords"}
+function what(){return S.type==="note"?"solfège note, "+(S.keys==="mix"?"major and minor":S.keys):S.type==="quality"?"chord quality":S.type==="rhythm"?"rhythm, "+(S.meter==="mix"?"3/4 and 4/4":S.meter==="6"?"6/8":S.meter+"/4"):S.nv+"-note chords"}
 function set(a,b){$("prompt").textContent=a;$("detail").textContent=b||""}
 var TIMES=["once","twice","three times","four times"];
 function pills(){var n=S.reps,h="";for(var k=0;k<n;k++)h+="<span>"+["1st","2nd","3rd","4th"][k]+(n<3?" time":"")+"</span>";$("pills").innerHTML=h+"<span>Answer</span><span>Once more</span>"}
@@ -983,7 +999,7 @@ function buildSettings(){
     if(!set.length){inp.checked=true;return}
     if(set.length===1)S.type=set[0];else{S.type="mix";S.mix=set}
     save();buildSettings()});
-  chips($("sMeter"),"radio","mt",[{v:"4",t:"4/4"},{v:"3",t:"3/4"},{v:"mix",t:"Mix of both"}],function(v){return S.meter===v},function(v){S.meter=v;save()});
+  chips($("sMeter"),"radio","mt",[{v:"4",t:"4/4"},{v:"3",t:"3/4"},{v:"mix",t:"Mix of 3/4 and 4/4"},{v:"6",t:"6/8 (compound)"}],function(v){return S.meter===v},function(v){S.meter=v;save()});
   chips($("sRv"),"radio","rv",[{v:"q",t:"Quarters and longer"},{v:"e",t:"Eighths and longer"},{v:"s",t:"Sixteenths and longer"}],function(v){return S.rv===v},function(v){S.rv=v;save()});
   chips($("sTrip"),"checkbox","tr",[{v:"trip",t:"Include triplets"}],function(v){return S[v]},function(v,on){S[v]=on;save()});
   chips($("sClick"),"radio","ck",[{v:true,t:"Keeps clicking while the rhythm plays"},{v:false,t:"Counts in, then stops when the notes start"}],function(v){return S.click===v},function(v){S.click=v;save()});
