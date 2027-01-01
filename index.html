@@ -131,6 +131,7 @@ h1 span{color:var(--rose)}
   <div class="shead"><h2>Settings</h2><button class="btn main" id="doneTop">Done</button></div>
   <p class="hint">Tap a heading to open it.</p>
   <fieldset><legend>Dictation type</legend><div class="chips" id="sType"></div></fieldset>
+  <fieldset class="onlyM"><legend>Games in the mix</legend><div class="chips" id="sMix"></div></fieldset>
   <fieldset id="fLevel"><legend id="lvLegend">Level</legend><div class="chips" id="sLevel"></div></fieldset>
   <fieldset class="onlyR"><legend>Note values</legend><div class="chips" id="sRv"></div><div class="chips" id="sTrip" style="margin-top:6px"></div></fieldset>
   <fieldset class="onlyR"><legend>Metronome</legend><div class="chips" id="sClick"></div></fieldset>
@@ -162,6 +163,7 @@ h1 span{color:var(--rose)}
   <p>Rhythm dictation works the same way. One bar of clicks counts you in, then the rhythm is played on a single piano note, and the answer is spoken and drawn bar by bar before the last playing. Two settings shape it separately. Note values says which notes are in play (down to quarters, eighths or sixteenths, with or without triplets). Difficulty says how they are placed: 1 has every note landing squarely; 2 adds rests on the beat and dotted halves; 3 adds dotted notes and off-beat entries after a rest; 4 adds syncopation and ties inside the half bar; 5 adds ties across the middle of the bar and off-beat rests; 6 adds ties across the bar line. So a rhythm of only halves, quarters and eighths can still be hard.</p>
   <p>Chord quality works the same way with a single chord: it plays twice, its quality is spoken and shown together with a keyboard picture of its notes, and it plays once more. Its levels: 1 has major and minor triads; 2 adds diminished and augmented; 3 adds inversions of triads; 4 adds dominant, major and minor sevenths; 5 adds half-diminished and diminished sevenths; 6 adds inversions of seventh chords. The augmented triad and the diminished seventh are never inverted, because their inversions sound the same. With the notes spread out, the upper notes are shuffled so that any note of the chord may be on top: only the bass tells you the inversion.</p>
   <p>Solfège note is the Solfège Ear Trainer's quiz with nothing to press. A tonicization tells your ear where home is, then one note sounds. That pair plays twice, the note's syllable is spoken and shown with the key, and the pair plays once more. Tick the tonicization patterns and the scale steps you want in the draw; each question picks one of each at random in a new key. In minor keys the notes come from the natural minor scale, while the dominant chords keep the raised seventh. High Do is spoken as "Do".</p>
+  <p>Mix picks one of the games at random for each question (never the same game three times running). Choose which games are in it under Games in the mix. Each game keeps its own settings, and the one Level number is used by all of them: the chord level, the rhythm difficulty and the chord-quality level. Solfège note has no level.</p>
   <p>It keeps going with the phone locked or the app in the background. The lock screen shows play, pause and next: next skips ahead exactly as a tap on the screen does. The answers are spoken by a recorded voice that is part of the app, so they are heard in the background too.</p>
   <p>Only these settings are saved, in this browser. Nothing is tracked or sent anywhere. Piano notes are recordings from the Fluid R3 GM soundfont (Creative Commons Attribution 3.0), prepared by the midi-js-soundfonts project. The spoken answers were made with the Piper speech system and its LibriTTS voice (Creative Commons Attribution 4.0).</p>
   </fieldset>
@@ -553,7 +555,8 @@ function genNote(prev){
 }
 
 /* ---------- settings ---------- */
-var S={nNotes:[0,2,4,7],nCads:["full"],level:1,nv:4,keys:"major",len:4,tempo:"med",bass:false,sop:false,minor:"do",speak:true,home:true,by:"count",count:5,mins:10,gap:2,next:2,sound:"piano",vol:6,type:"chords",meter:"4",bars:2,say:"values",click:true,arp:false,rv:"e",trip:false,reps:2,open:false};
+var S={nNotes:[0,2,4,7],nCads:["full"],level:1,nv:4,keys:"major",len:4,tempo:"med",bass:false,sop:false,minor:"do",speak:true,home:true,by:"count",count:5,mins:10,gap:2,next:2,sound:"piano",vol:6,type:"chords",meter:"4",bars:2,say:"values",click:true,arp:false,rv:"e",trip:false,reps:2,open:false,mix:["chords","rhythm","quality","note"]};
+var GAMES={chords:"Chord progressions",rhythm:"Rhythm",quality:"Chord quality",note:"Solfège note"},GAME_OF={r:"rhythm",q:"quality",n:"note"};
 function int(v,lo,hi,d){v=Math.round(+v);return v>=lo&&v<=hi?v:d}
 try{var sv=JSON.parse(localStorage.getItem("progression-trainer-settings"));if(sv&&typeof sv==="object"){
   S.level=int(sv.level,1,6,1);S.nv=int(sv.nv,2,4,4);S.len=int(sv.len,3,8,4);
@@ -561,7 +564,8 @@ try{var sv=JSON.parse(localStorage.getItem("progression-trainer-settings"));if(s
   S.bass=!!sv.bass;S.sop=!!sv.sop;S.speak=sv.v>=2?!!sv.speak:true; /* reading aloud became the default on 27 Dec: older saved settings are switched on once */S.home=sv.home!==false;if(sv.minor==="la")S.minor="la";
   if(sv.by==="time")S.by="time";S.count=int(sv.count,1,200,5);if(!(sv.v>=4)&&S.count===10)S.count=5; /* user asked 1 Jan for 5 as the default; settings still on the old default of 10 follow */S.mins=int(sv.mins,1,180,10);
   S.gap=int(sv.gap,0,120,2);S.next=int(sv.next,0,120,2);if(!(sv.v>=3)&&S.gap===4&&S.next===4){S.gap=2;S.next=2} /* user asked 29 Dec for 2 and 2 as the default; settings still on the old default follow */if(sv.sound==="synth")S.sound="synth";S.vol=int(sv.vol,1,10,6);
-  if(sv.type==="rhythm"||sv.type==="quality"||sv.type==="note")S.type=sv.type;
+  if(sv.type==="rhythm"||sv.type==="quality"||sv.type==="note"||sv.type==="mix")S.type=sv.type;
+  if(Array.isArray(sv.mix)){var mx=Object.keys(GAMES).filter(function(k){return sv.mix.indexOf(k)>=0});if(mx.length>=2)S.mix=mx}
   (function(){var a=sv.nNotes,c=sv.nCads,e;
     if(!Array.isArray(a)||!Array.isArray(c)){try{e=JSON.parse(localStorage.getItem("solfege-ear-settings"))||{}}catch(x){e={}} /* first time: start from the Solfège Ear Trainer's own choices, if it has been used on this device */
       if(!Array.isArray(a))a=e.notes;if(!Array.isArray(c))c=e.cads}
@@ -788,11 +792,14 @@ function keyName(P){if(P.type==="n")return P.key+": "+nSyls(P)[0]+" is "+P.name+
 /* ---------- a session ---------- */
 var state="idle",sess=null,P=null,paused=false,shownAt=0,lastIds=null,lastPc=-1,wakeLock=null;
 function makeProblem(){
-  if(S.type==="note"){var N=genNote(lastN);lastN=N;return N}
-  if(S.type==="quality"){var Q=genQuality(S.level,lastQ,S.open);Q.level=S.level;lastQ=Q;return Q}
-  if(S.type==="rhythm"){var m=S.meter==="mix"?(Math.random()<.5?3:4):+S.meter,ev,sig,n=0;
-    do{ev=genRhythm(S.level,m,S.bars,{q:12,e:6,s:3}[S.rv],S.trip);sig=m+JSON.stringify(ev)}while(sig===lastIds&&++n<8);
-    lastIds=sig;return{type:"r",meter:m,ev:ev,bars:rPieces(ev,m,S.bars),bpm:BPM[S.tempo]}}
+  var T=S.type;
+  if(T==="mix"){ /* user asked 1 Jan: one mode that picks a random game for each question; never the same game three times running */
+    do{T=S.mix[Math.floor(Math.random()*S.mix.length)]}while(T===mixLast[0]&&T===mixLast[1]);mixLast=[T,mixLast[0]]}
+  if(T==="note"){var N=genNote(lastN);lastN=N;return N}
+  if(T==="quality"){var Q=genQuality(S.level,lastQ,S.open);Q.level=S.level;lastQ=Q;return Q}
+  if(T==="rhythm"){var m=S.meter==="mix"?(Math.random()<.5?3:4):+S.meter,ev,sig,n=0;
+    do{ev=genRhythm(S.level,m,S.bars,{q:12,e:6,s:3}[S.rv],S.trip);sig=m+JSON.stringify(ev)}while(sig===lastR&&++n<8);
+    lastR=sig;return{type:"r",meter:m,ev:ev,bars:rPieces(ev,m,S.bars),bpm:BPM[S.tempo]}}
   var minor=S.keys==="minor"||(S.keys==="mix"&&Math.random()<.5),pc,ids,v=null,tries=0;
   do{pc=Math.floor(Math.random()*12)}while(pc===lastPc);
   do{ids=gen(S.level,minor,S.len,lastIds);v=ids&&voice(ids.map(function(id){return VOC[minor?"min":"maj"][id]}),pc,S.nv)}while((!v||v.cost>250)&&++tries<12);
@@ -804,10 +811,10 @@ function meta(){
   var w=NOUN[S.type],W=w[0].toUpperCase()+w.slice(1);
   if(!sess){$("count").textContent=S.by==="time"?S.mins+" minute"+(S.mins===1?"":"s"):S.count+" "+w+(S.count===1?"":"s");}
   else $("count").textContent=S.by==="time"?W+" "+sess.list.length+" · "+fmt(S.mins*60-elapsed())+" left":W+" "+sess.list.length+" of "+S.count;
-  $("tag").textContent=tagText();
+  $("tag").textContent=S.type==="mix"&&sess&&P?GAMES[GAME_OF[P.type]||"chords"]+" · level "+S.level:tagText();
 }
-var NOUN={chords:"progression",rhythm:"rhythm",quality:"chord",note:"note"};
-function tagText(){return(S.type==="note"?"":"Level "+S.level+" · ")+what()}
+var NOUN={chords:"progression",rhythm:"rhythm",quality:"chord",note:"note",mix:"problem"};
+function tagText(){if(S.type==="mix")return"Level "+S.level+" · mix of "+S.mix.length+" games";return(S.type==="note"?"":"Level "+S.level+" · ")+what()}
 function what(){return S.type==="note"?"solfège note, "+(S.keys==="mix"?"major and minor":S.keys):S.type==="quality"?"chord quality":S.type==="rhythm"?"rhythm, "+(S.meter==="mix"?"3/4 and 4/4":S.meter+"/4"):S.nv+"-note chords"}
 function set(a,b){$("prompt").textContent=a;$("detail").textContent=b||""}
 var TIMES=["once","twice","three times","four times"];
@@ -937,7 +944,7 @@ function pause(on){
 }
 function finish(){
   var secs=elapsed();hush();stopTrack();wake(false);state="done";pre=null;wantPre=null;
-  var n=sess.list.length,r=S.type!=="chords";$("sum").textContent=n+" "+NOUN[S.type]+(n===1?"":"s")+" in "+fmt(secs)+" · "+tagText()+". Tap Play to hear any of them again.";$("tBass").hidden=$("tSop").hidden=r;
+  var n=sess.list.length,r=S.type!=="chords"&&S.type!=="mix";$("sum").textContent=n+" "+NOUN[S.type]+(n===1?"":"s")+" in "+fmt(secs)+" · "+tagText()+". Tap Play to hear any of them again.";$("tBass").hidden=$("tSop").hidden=r;
   $("topBtn").textContent="Settings";renderList();view("results");
 }
 function renderList(){
@@ -948,7 +955,7 @@ function renderList(){
     d.innerHTML='<div class="head"><b>'+(i+1)+" · "+keyName(p)+'</b><button class="btn small" data-i="'+i+'">Play</button></div><div class="ans"></div>';
     renderAns(d.lastElementChild,p,true);L.appendChild(d)});
 }
-var playing=-1,lastQ=null,lastN=null;
+var mixLast=[],lastR=null,playing=-1,lastQ=null,lastN=null;
 function stopReview(){stopTrack();var b=$("list").querySelectorAll("button[data-i]");for(var k=0;k<b.length;k++)b[k].textContent="Play";
   var c=$("list").querySelectorAll(".col.on");for(k=0;k<c.length;k++)c[k].classList.remove("on");playing=-1}
 
@@ -960,7 +967,7 @@ function chips(el,type,name,items,isOn,onChange){
 }
 function test(){audio();hush();chord([48,60,64,67],ctx.currentTime+.05,1.2)}
 function buildSettings(){
-  var R=S.type==="rhythm",QT=S.type==="quality",NT=S.type==="note",els=document.querySelectorAll("#about .onlyC,#about .onlyR,#about .onlyQ,#about .onlyN"),cls=R?"onlyR":QT?"onlyQ":NT?"onlyN":"onlyC";
+  var R=S.type==="rhythm",QT=S.type==="quality",NT=S.type==="note",els=document.querySelectorAll("#about .onlyC,#about .onlyR,#about .onlyQ,#about .onlyN,#about .onlyM"),MX=S.type==="mix",cls=R?"onlyR":QT?"onlyQ":NT?"onlyN":"onlyC";
   $("fLevel").hidden=NT;
   chips($("sNCad"),"checkbox","nc",Object.keys(CADS).map(function(k){return{v:k,t:CADS[k].label}}),function(v){return S.nCads.indexOf(v)>=0},function(v,on,inp){
     if(on)S.nCads=Object.keys(CADS).filter(function(k){return k===v||S.nCads.indexOf(k)>=0});else if(S.nCads.length>1)S.nCads=S.nCads.filter(function(k){return k!==v});else inp.checked=true;save()});
@@ -968,10 +975,12 @@ function buildSettings(){
       if(S.keys!=="major"){var m=(S.minor==="la"?NSYL.mla:NSYL.mdo)[i];if(nm.indexOf(m)<0)nm.push(m)}return{v:i,t:(i+1)+" · "+(i===7?"high ":"")+nm.join(" / ")}}),
     function(v){return S.nNotes.indexOf(v)>=0},function(v,on,inp){
     if(on){S.nNotes.push(v);S.nNotes.sort(function(a,b){return a-b})}else if(S.nNotes.length>2)S.nNotes=S.nNotes.filter(function(n){return n!==v});else inp.checked=true;save()});
-  for(var q=0;q<els.length;q++)els[q].hidden=!els[q].classList.contains(cls);
+  for(var q=0;q<els.length;q++)els[q].hidden=MX?!["chords","rhythm","quality","note"].some(function(g){return S.mix.indexOf(g)>=0&&els[q].classList.contains({chords:"onlyC",rhythm:"onlyR",quality:"onlyQ",note:"onlyN"}[g])})&&!els[q].classList.contains("onlyM"):!els[q].classList.contains(cls);
+  chips($("sMix"),"checkbox","mx",Object.keys(GAMES).map(function(k){return{v:k,t:GAMES[k]}}),function(v){return S.mix.indexOf(v)>=0},function(v,on,inp){
+    if(on)S.mix=Object.keys(GAMES).filter(function(k){return k===v||S.mix.indexOf(k)>=0});else if(S.mix.length>2)S.mix=S.mix.filter(function(k){return k!==v});else inp.checked=true;save();buildSettings()});
   chips($("sOpen"),"radio","op",[{v:false,t:"Close together"},{v:true,t:"Spread out, any chord note on top (listen to the bass)"}],function(v){return S.open===v},function(v){S.open=v;save()});
   chips($("sArp"),"radio","ar",[{v:false,t:"All notes together"},{v:true,t:"Together, then one note at a time"}],function(v){return S.arp===v},function(v){S.arp=v;save()});
-  chips($("sType"),"radio","ty",[{v:"chords",t:"Chord progressions"},{v:"rhythm",t:"Rhythm"},{v:"quality",t:"Chord quality"},{v:"note",t:"Solfège note (after a tonicization)"}],function(v){return S.type===v},function(v){S.type=v;save();buildSettings()});
+  chips($("sType"),"radio","ty",[{v:"chords",t:"Chord progressions"},{v:"rhythm",t:"Rhythm"},{v:"quality",t:"Chord quality"},{v:"note",t:"Solfège note (after a tonicization)"},{v:"mix",t:"Mix (a random game for each question)"}],function(v){return S.type===v},function(v){S.type=v;save();buildSettings()});
   chips($("sMeter"),"radio","mt",[{v:"4",t:"4/4"},{v:"3",t:"3/4"},{v:"mix",t:"Mix of both"}],function(v){return S.meter===v},function(v){S.meter=v;save()});
   chips($("sRv"),"radio","rv",[{v:"q",t:"Quarters and longer"},{v:"e",t:"Eighths and longer"},{v:"s",t:"Sixteenths and longer"}],function(v){return S.rv===v},function(v){S.rv=v;save()});
   chips($("sTrip"),"checkbox","tr",[{v:"trip",t:"Include triplets"}],function(v){return S[v]},function(v,on){S[v]=on;save()});
@@ -980,15 +989,15 @@ function buildSettings(){
   chips($("sBars"),"radio","br",[1,2,3,4,6,8].map(function(n){return{v:n,t:n+(n===1?" bar":" bars")}}),function(v){return S.bars===v},function(v){S.bars=v;save()});
   chips($("sSay"),"radio","sy",[{v:"values",t:"Note values (quarter, two eighths, half)"},{v:"count",t:"Counting (one, two and, three e and a)"}],function(v){return S.say===v},function(v){S.say=v;save()});
   ($("lvLegend").querySelector(".nm")||$("lvLegend")).textContent=R?"Difficulty":"Level";
-  chips($("sLevel"),"radio","lv",[1,2,3,4,5,6].map(function(n){return{v:n,t:(R?LEVELS_R:QT?LEVELS_Q:LEVELS)[n]}}),function(v){return S.level===v},function(v){S.level=v;save()});
+  chips($("sLevel"),"radio","lv",[1,2,3,4,5,6].map(function(n){return{v:n,t:MX?["","1 · easiest","2","3","4","5","6 · hardest"][n]:(R?LEVELS_R:QT?LEVELS_Q:LEVELS)[n]}}),function(v){return S.level===v},function(v){S.level=v;save()});
   chips($("sNv"),"radio","nv",[{v:4,t:"4 notes (four voices)"},{v:3,t:"3 notes"},{v:2,t:"2 notes (bass and soprano only)"}],function(v){return S.nv===v},function(v){S.nv=v;save()});
   chips($("sKeys"),"radio","k",[{v:"major",t:"Major"},{v:"minor",t:"Minor"},{v:"mix",t:"Mix of both"}],function(v){return S.keys===v},function(v){S.keys=v;save();buildSettings()});
   chips($("sLen"),"radio","ln",[3,4,5,6,7,8].map(function(n){return{v:n,t:String(n)}}),function(v){return S.len===v},function(v){S.len=v;save()});
   chips($("sTempo"),"radio","tp",[{v:"slow",t:"Slow"},{v:"med",t:"Medium"},{v:"fast",t:"Fast"}],function(v){return S.tempo===v},function(v){S.tempo=v;save()});
   chips($("sLines"),"checkbox","li",[{v:"bass",t:"What the bass did, in solfège"},{v:"sop",t:"What the soprano did, in solfège"}],function(v){return S[v]},function(v,on){S[v]=on;save();buildSettings()});
   chips($("sMinor"),"radio","m",[{v:"do",t:"Do-based (Do Re Me Fa Sol Le Te)"},{v:"la",t:"La-based (La Ti Do Re Mi Fa Sol)"}],function(v){return S.minor===v},function(v){S.minor=v;save();buildSettings()});
-  $("fMinor").hidden=R||QT||S.keys==="major"||!(S.bass||S.sop||NT);
-  chips($("sExtra"),"checkbox","ex",(R||QT||NT?[]:[{v:"home",t:"Sound the home chord first when a progression starts on another chord"}]).concat([{v:"speak",t:"Say the answer aloud"}]),function(v){return S[v]},function(v,on){S[v]=on;save()});
+  $("fMinor").hidden=MX?S.keys==="major":R||QT||S.keys==="major"||!(S.bass||S.sop||NT);
+  chips($("sExtra"),"checkbox","ex",(R||QT||NT||(MX&&S.mix.indexOf("chords")<0)?[]:[{v:"home",t:"Sound the home chord first when a progression starts on another chord"}]).concat([{v:"speak",t:"Say the answer aloud"}]),function(v){return S[v]},function(v,on){S[v]=on;save()});
   chips($("sBy"),"radio","by",[{v:"count",t:"A number of problems"},{v:"time",t:"A length of time"}],function(v){return S.by===v},function(v){S.by=v;save();buildSettings()});
   $("lCount").hidden=S.by!=="count";$("lMins").hidden=S.by!=="time";
   chips($("sSound"),"radio","snd",[{v:"piano",t:"Piano"},{v:"synth",t:"Synthesizer"}],function(v){return S.sound===v},function(v){S.sound=v;save();test()});
