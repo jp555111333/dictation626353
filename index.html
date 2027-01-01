@@ -73,7 +73,20 @@ h1 span{color:var(--rose)}
 .item .ans{min-height:0}
 .item .col .rn{font-size:1.3rem}
 #about fieldset{border:0;padding:0;margin:0 0 16px;min-width:0}
-#about legend{font-weight:600;padding:0;margin-bottom:6px}
+#about fieldset{border-top:1px solid var(--line);padding-top:10px;margin-bottom:10px}
+#about legend{font-weight:600;padding:0;margin-bottom:6px;cursor:pointer;display:flex;align-items:baseline;gap:8px;width:100%;float:left}
+#about legend+*{clear:both}
+#about legend::before{content:"▾";color:var(--rose);width:1em;flex:none}
+#about fieldset.shut legend::before{content:"▸"}
+#about fieldset.shut{margin-bottom:0;padding-bottom:10px}
+#about fieldset.shut legend{margin-bottom:0}
+#about fieldset.shut>*:not(legend){display:none!important}
+#about legend .nm{flex:none}
+#about legend .sum{font-weight:400;color:var(--soft);font-size:.9rem;margin-left:auto;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+#about fieldset:not(.shut) legend .sum{display:none}
+.shead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:4px}
+.shead h2{margin:0!important}
+#about .hint{margin-bottom:12px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chips label{border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--rung);cursor:pointer}
 .chips input{accent-color:var(--rose);margin-right:5px}
@@ -115,7 +128,8 @@ h1 span{color:var(--rose)}
 </section>
 
 <section class="card" id="about" hidden>
-  <h2>Settings</h2>
+  <div class="shead"><h2>Settings</h2><button class="btn main" id="doneTop">Done</button></div>
+  <p class="hint">Tap a heading to open it.</p>
   <fieldset><legend>Dictation type</legend><div class="chips" id="sType"></div></fieldset>
   <fieldset id="fLevel"><legend id="lvLegend">Level</legend><div class="chips" id="sLevel"></div></fieldset>
   <fieldset class="onlyR"><legend>Note values</legend><div class="chips" id="sRv"></div><div class="chips" id="sTrip" style="margin-top:6px"></div></fieldset>
@@ -140,7 +154,7 @@ h1 span{color:var(--rose)}
   <fieldset><legend>Seconds of silence</legend><div class="chips"><label>After each playing <input type="number" id="iGap" min="0" max="120" step="1" inputmode="numeric"></label><label>Before the next one <input type="number" id="iNext" min="0" max="120" step="1" inputmode="numeric"></label></div></fieldset>
   <fieldset><legend>Sound</legend><div class="chips" id="sSound"></div></fieldset>
   <fieldset><legend>Volume</legend><div class="chips"><label>Quiet <input type="range" id="iVol" min="1" max="10" step="1"> Loud &nbsp;(<span id="volNum"></span>)</label></div></fieldset>
-  <h2>How it works</h2>
+  <fieldset id="fHow"><legend>How it works</legend>
   <p>Tap anywhere to begin, then put the phone down. Each progression is in a new key. It plays twice (or as many times as you set), the answer is spoken aloud and shown, and it plays one last time while each chord lights up. Then the next one starts by itself. There is no score and nothing to press.</p>
   <p>A tap anywhere skips ahead: during a silence it skips the rest of the silence, and while the music is playing it cuts that playing short and goes straight to the next playing, the answer, or the next problem. Pause is there if you need it, and a tap anywhere resumes. At the end every progression is listed with its answer, and each can be played again.</p>
   <p>The levels build on each other: 1 has only I, IV and V; 2 adds ii, vi and V7; 3 adds inversions and the cadential six-four; 4 adds seventh chords and their inversions; 5 adds secondary dominants; 6 adds borrowed chords, the Neapolitan sixth and augmented sixths. In minor keys level 2 adds III, VI, VII and V7 instead. Most progressions end at home, some end on V, and from level 2 a few end deceptively. Some begin away from the home chord; only those have the home chord sounded first.</p>
@@ -150,6 +164,7 @@ h1 span{color:var(--rose)}
   <p>Solfège note is the Solfège Ear Trainer's quiz with nothing to press. A tonicization tells your ear where home is, then one note sounds. That pair plays twice, the note's syllable is spoken and shown with the key, and the pair plays once more. Tick the tonicization patterns and the scale steps you want in the draw; each question picks one of each at random in a new key. In minor keys the notes come from the natural minor scale, while the dominant chords keep the raised seventh. High Do is spoken as "Do".</p>
   <p>It keeps going with the phone locked or the app in the background. The lock screen shows play, pause and next: next skips ahead exactly as a tap on the screen does. The answers are spoken by a recorded voice that is part of the app, so they are heard in the background too.</p>
   <p>Only these settings are saved, in this browser. Nothing is tracked or sent anywhere. Piano notes are recordings from the Fluid R3 GM soundfont (Creative Commons Attribution 3.0), prepared by the midi-js-soundfonts project. The spoken answers were made with the Piper speech system and its LibriTTS voice (Creative Commons Attribution 4.0).</p>
+  </fieldset>
   <button class="btn main" id="done">Done</button>
 </section>
 </main>
@@ -964,7 +979,7 @@ function buildSettings(){
   chips($("sReps"),"radio","rp",[1,2,3,4].map(function(n){return{v:n,t:TIMES[n-1][0].toUpperCase()+TIMES[n-1].slice(1)}}),function(v){return S.reps===v},function(v){S.reps=v;save()});
   chips($("sBars"),"radio","br",[1,2,3,4,6,8].map(function(n){return{v:n,t:n+(n===1?" bar":" bars")}}),function(v){return S.bars===v},function(v){S.bars=v;save()});
   chips($("sSay"),"radio","sy",[{v:"values",t:"Note values (quarter, two eighths, half)"},{v:"count",t:"Counting (one, two and, three e and a)"}],function(v){return S.say===v},function(v){S.say=v;save()});
-  $("lvLegend").textContent=R?"Difficulty":"Level";
+  ($("lvLegend").querySelector(".nm")||$("lvLegend")).textContent=R?"Difficulty":"Level";
   chips($("sLevel"),"radio","lv",[1,2,3,4,5,6].map(function(n){return{v:n,t:(R?LEVELS_R:QT?LEVELS_Q:LEVELS)[n]}}),function(v){return S.level===v},function(v){S.level=v;save()});
   chips($("sNv"),"radio","nv",[{v:4,t:"4 notes (four voices)"},{v:3,t:"3 notes"},{v:2,t:"2 notes (bass and soprano only)"}],function(v){return S.nv===v},function(v){S.nv=v;save()});
   chips($("sKeys"),"radio","k",[{v:"major",t:"Major"},{v:"minor",t:"Minor"},{v:"mix",t:"Mix of both"}],function(v){return S.keys===v},function(v){S.keys=v;save();buildSettings()});
@@ -977,7 +992,7 @@ function buildSettings(){
   chips($("sBy"),"radio","by",[{v:"count",t:"A number of problems"},{v:"time",t:"A length of time"}],function(v){return S.by===v},function(v){S.by=v;save();buildSettings()});
   $("lCount").hidden=S.by!=="count";$("lMins").hidden=S.by!=="time";
   chips($("sSound"),"radio","snd",[{v:"piano",t:"Piano"},{v:"synth",t:"Synthesizer"}],function(v){return S.sound===v},function(v){S.sound=v;save();test()});
-  $("iCount").value=S.count;$("iMins").value=S.mins;$("iGap").value=S.gap;$("iNext").value=S.next;$("iVol").value=S.vol;$("volNum").textContent=S.vol;
+  $("iCount").value=S.count;$("iMins").value=S.mins;$("iGap").value=S.gap;$("iNext").value=S.next;$("iVol").value=S.vol;$("volNum").textContent=S.vol;sums();
 }
 [["iCount","count",1,200],["iMins","mins",1,180],["iGap","gap",0,120],["iNext","next",0,120]].forEach(function(p){var el=$(p[0]);
   el.addEventListener("input",function(){var v=int(el.value===""?NaN:el.value,p[2],p[3],null);if(v!==null){S[p[1]]=v;save()}});
@@ -991,7 +1006,25 @@ $("pause").addEventListener("click",function(){pause(!paused)});
 $("topBtn").addEventListener("click",function(){
   if(state==="run"){if(sess.list.length)finish();else idle()}
   else{stopReview();hush();state="idle";buildSettings();view("about")}});
-$("done").addEventListener("click",idle);
+$("done").addEventListener("click",idle);$("doneTop").addEventListener("click",idle);
+/* every group in Settings folds away (user asked 1 Jan): shut by default, the heading shows the current choice, a tap opens it */
+function sums(){
+  var fs=document.querySelectorAll("#about fieldset");
+  for(var i=0;i<fs.length;i++){var f=fs[i],lg=f.querySelector("legend"),nm=lg.querySelector(".nm"),sm=lg.querySelector(".sum");
+    if(!nm||!sm){var t=lg.textContent;lg.textContent="";nm=document.createElement("span");nm.className="nm";nm.textContent=t;sm=document.createElement("span");sm.className="sum";lg.appendChild(nm);lg.appendChild(sm);
+      lg.setAttribute("role","button");lg.tabIndex=0;if(!f.dataset.seen){f.dataset.seen=1;f.classList.add("shut")}}
+    var out=[],inp=f.querySelectorAll("input");
+    for(var k=0;k<inp.length;k++){var x=inp[k],lab=x.closest("label");if(lab&&lab.hidden)continue;
+      if(x.type==="radio"||x.type==="checkbox"){if(x.checked)out.push(lab.textContent.trim().split(" (")[0].split(" · ")[0])}
+      else out.push(x.value)}
+    var nbox=f.querySelectorAll("input[type=checkbox]").length;
+    sm.textContent=f.id==="fHow"?"":nbox>3?out.length+" chosen":out.length?out.join(", "):nbox?"none":"";
+    lg.setAttribute("aria-expanded",!f.classList.contains("shut"))}
+}
+function fold(e){var lg=e.target.closest&&e.target.closest("#about legend");if(!lg)return;if(e.type==="keydown"){if(e.key!=="Enter"&&e.key!==" ")return;e.preventDefault()}
+  lg.parentNode.classList.toggle("shut");sums()}
+$("about").addEventListener("click",fold);$("about").addEventListener("keydown",fold);
+$("about").addEventListener("change",function(){setTimeout(sums,0)});$("about").addEventListener("input",function(){setTimeout(sums,0)});
 $("nCadAll").addEventListener("click",function(){S.nCads=Object.keys(CADS);save();buildSettings()});
 $("nCadOne").addEventListener("click",function(){S.nCads=[S.nCads[0]];save();buildSettings()});
 $("nNoteAll").addEventListener("click",function(){S.nNotes=[0,1,2,3,4,5,6,7];save();buildSettings()});
