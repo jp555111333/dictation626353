@@ -1,5 +1,5 @@
 /* Dictation offline copy. Saved copy first, refreshed behind, so an upload shows on the second open. */
-const CACHE="progression-trainer-v7";
+const CACHE="progression-trainer-v8";
 const FILES=["./","index.html","piano.js","voice.js","manifest.json","icon-192.png","icon-512.png","apple-touch-icon.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith("progression-trainer-")&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});

@@ -22,5 +22,6 @@ No sign-in, no tracking, nothing sent anywhere. Only your settings are saved, in
 Each problem is made into one sound track and played through an ordinary audio player, so it keeps going with the phone locked or the browser in the background. The lock-screen controls work: play, pause, and next (which skips ahead).
 
 ## Credits
+Clefs, sharps, flats and noteheads are outlines from the Bravura font (SIL Open Font License, see `Bravura-OFL.txt`).
 Spoken answers (`voice.js`) were made with the Piper speech system and its LibriTTS voice (Creative Commons Attribution 4.0).
 Piano notes (`piano.js`) are recordings from the Fluid R3 GM soundfont, Creative Commons Attribution 3.0, pre-rendered by the midi-js-soundfonts project (github.com/gleitz/midi-js-soundfonts).
