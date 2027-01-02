@@ -170,7 +170,7 @@ h1 span{color:var(--rose)}
   <p>A tap anywhere skips ahead: during a silence it skips the rest of the silence, and while the music is playing it cuts that playing short and goes straight to the next playing, the answer, or the next problem. Pause is there if you need it, and a tap anywhere resumes. At the end every progression is listed with its answer, and each can be played again.</p>
   <p>The levels build on each other: 1 has only I, IV and V; 2 adds ii, vi and V7; 3 adds inversions and the cadential six-four; 4 adds seventh chords and their inversions; 5 adds secondary dominants; 6 adds borrowed chords, the Neapolitan sixth and augmented sixths. In minor keys level 2 adds III, VI, VII and V7 instead. Most progressions end at home, some end on V, and from level 2 a few end deceptively. Some begin away from the home chord; only those have the home chord sounded first.</p>
   <p>Four-note chords are written in four voices with ordinary voice leading. Three-note chords keep the bass and two upper voices. Two-note chords are the bass and soprano alone, the bare outer voices. The solfège is movable Do, with chromatic syllables (Fi, Le, Ra and so on) where needed.</p>
-  <p>Rhythm dictation works the same way. One bar of clicks counts you in, then the rhythm is played on a single piano note, and the answer is spoken and drawn bar by bar before the last playing. Two settings shape it separately. Note values says which notes are in play (down to quarters, eighths or sixteenths, with or without triplets). Difficulty says how they are placed: 1 has every note landing squarely; 2 adds rests on the beat and dotted halves; 3 adds dotted notes and off-beat entries after a rest; 4 adds syncopation and ties inside the half bar; 5 adds ties across the middle of the bar and off-beat rests; 6 adds ties across the bar line. So a rhythm of only halves, quarters and eighths can still be hard. The meter can be 4/4, 3/4 or 6/8. In 6/8 the beat is the dotted quarter, the count-in is six eighth clicks, the notes go down to eighths at least, and there are no triplets.</p>
+  <p>Rhythm dictation works the same way. One bar of clicks counts you in, then the rhythm is played on a single piano note, and the answer is spoken and drawn bar by bar before the last playing. Two settings shape it separately. Note values says which notes are in play (down to quarters, eighths or sixteenths, with or without triplets). Difficulty says how they are placed: 1 has every note landing squarely; 2 adds rests on the beat and dotted halves; 3 adds dotted notes and off-beat entries after a rest; 4 adds syncopation and ties inside the half bar; 5 adds ties across the middle of the bar and off-beat rests; 6 adds ties across the bar line. So a rhythm of only halves, quarters and eighths can still be hard. The answer can be said three ways: as note values, as counting, or as rhythm syllables chanted in time over the clicks (ta for a quarter or longer, ti for an eighth, ti-ka for sixteenths, tri-o-la for a triplet; rests are silent). The meter can be 4/4, 3/4 or 6/8. In 6/8 the beat is the dotted quarter, the count-in is six eighth clicks, the notes go down to eighths at least, and there are no triplets.</p>
   <p>Chord quality works the same way with a single chord: it plays twice, its quality is spoken and shown together with a keyboard picture of its notes, and it plays once more. Its levels: 1 has major and minor triads; 2 adds diminished and augmented; 3 adds inversions of triads; 4 adds dominant, major and minor sevenths; 5 adds half-diminished and diminished sevenths; 6 adds inversions of seventh chords. The augmented triad and the diminished seventh are never inverted, because their inversions sound the same. With the notes spread out, the upper notes are shuffled so that any note of the chord may be on top: only the bass tells you the inversion.</p>
   <p>Solfège note is the Solfège Ear Trainer's quiz with nothing to press. A tonicization tells your ear where home is, then one note sounds. That pair plays twice, the note's syllable is spoken and shown with the key, and the pair plays once more. Tick the tonicization patterns and the scale steps you want in the draw; each question picks one of each at random in a new key. In minor keys the notes come from the natural minor scale, while the dominant chords keep the raised seventh. High Do is spoken as "Do".</p>
   <p>Under Dictation type, with Mix off you pick one game. Turn Mix on and tick two or more: each question is one of them, picked at random (never the same one three times running). Every game has its own level, 1 to 6, shown beside its name under Dictation type with minus and plus buttons; the line under each game says what its level means. The Level group sets every game to the same level in one tap, for a session at one difficulty, and you can then move any single game up or down for the ones you find easier or harder. With "Around this level" each question's level is drawn afresh around its game's level: half the time the level itself, one in five each for one level easier and one harder, one in twenty each for two away. Everything a level does not decide stays yours to set (length, tempo, key, note values, meter and so on). In Solfège note and Staff reading the level decides the notes and patterns, or the clefs, sharps and flats and ledger lines; switch those to "My own choices" to use your own lists.</p>
@@ -669,7 +669,7 @@ try{var sv=JSON.parse(localStorage.getItem("progression-trainer-settings"));if(s
     if(!Array.isArray(a)||!Array.isArray(c)){try{e=JSON.parse(localStorage.getItem("solfege-ear-settings"))||{}}catch(x){e={}} /* first time: start from the Solfège Ear Trainer's own choices, if it has been used on this device */
       if(!Array.isArray(a))a=e.notes;if(!Array.isArray(c))c=e.cads}
     if(Array.isArray(a)){a=[0,1,2,3,4,5,6,7].filter(function(n){return a.indexOf(n)>=0});if(a.length>=2)S.nNotes=a}
-    if(Array.isArray(c)){c=Object.keys(CADS).filter(function(k){return c.indexOf(k)>=0});if(c.length)S.nCads=c}})();S.arp=!!sv.arp;if(sv.meter==="3"||sv.meter==="mix"||sv.meter==="6")S.meter=sv.meter;if([1,3,4,6,8].indexOf(sv.bars)>=0)S.bars=sv.bars;if(sv.rv==="q"||sv.rv==="s")S.rv=sv.rv;S.trip=!!sv.trip;S.open=!!sv.open;S.reps=int(sv.reps,1,4,2);if(sv.say==="count")S.say="count";S.click=sv.click!==false}}catch(e){}
+    if(Array.isArray(c)){c=Object.keys(CADS).filter(function(k){return c.indexOf(k)>=0});if(c.length)S.nCads=c}})();S.arp=!!sv.arp;if(sv.meter==="3"||sv.meter==="mix"||sv.meter==="6")S.meter=sv.meter;if([1,3,4,6,8].indexOf(sv.bars)>=0)S.bars=sv.bars;if(sv.rv==="q"||sv.rv==="s")S.rv=sv.rv;S.trip=!!sv.trip;S.open=!!sv.open;S.reps=int(sv.reps,1,4,2);if(sv.say==="count"||sv.say==="chant")S.say=sv.say;S.click=sv.click!==false}}catch(e){}
 function save(){try{S.v=4;localStorage.setItem("progression-trainer-settings",JSON.stringify(S))}catch(e){}}
 
 /* ---------- sound (same piano as the Solfège Ear Trainer) ---------- */
@@ -788,6 +788,24 @@ function sayTokens(P){
   if(S.sop){t.push(.45,"Soprano",.2);list(line(P,"sop").map(function(x){return SAYSYL[x]||x}),.06)}
   return t;
 }
+/* Rhythm syllables, spoken in rhythm (user asked 1 Jan: "like ta and ti"). The voice chants the rhythm at the tempo over the same
+   count-in and clicks as a playing: ta for a quarter or longer, ti for an eighth or a sixteenth on an eighth position, ka for a
+   sixteenth between them, tri-o-la for a triplet; rests are silent and held notes are not re-said. Each syllable is cut off where the
+   next one starts so fast notes stay clear. */
+function schedChant(P,t0){
+  var m=P.meter,bt=rBt(m),B=rB(m),tk=60/P.bpm/bt,barS=B*tk,k,on=[];
+  if(m===6)for(k=0;k<6;k++)click(t0+k*6*tk,k===0?true:k===3?1:false);else for(k=0;k<m;k++)click(t0+k*12*tk,k===0);
+  if(S.click)for(var b=0;b<P.bars.length;b++)for(k=0;k<B/bt;k++)click(t0+barS*(b+1)+k*bt*tk,k===0?true:m===6?1:false);
+  P.ev.forEach(function(e){if(e.rest)return;
+    if(e.trip){["tri","o","la"].forEach(function(w,j){on.push({p:e.p+j*4,len:4,w:w})});return}
+    on.push({p:e.p,len:e.len,w:(e.p%B)%6===3?"ka":e.len>=12?"ta":"ti"})});
+  if(!dry)on.forEach(function(o,i){var buf=vbuf["ch:"+o.w];if(!buf)return;
+    var t=t0+barS+o.p*tk,end=Math.min(t+buf.duration,i+1<on.length?t0+barS+on[i+1].p*tk:1e9),src=ctx.createBufferSource(),g=ctx.createGain();
+    src.buffer=buf;g.gain.setValueAtTime(1.3,t);g.gain.setValueAtTime(1.3,Math.max(t,end-.03));g.gain.linearRampToValueAtTime(0,end);
+    src.connect(g);g.connect(master);src.start(t);src.stop(end+.02)});
+  return{dur:barS*(P.bars.length+1)+.3};
+}
+function schedAnswer(P,t0){return P.type==="r"&&S.say==="chant"?schedChant(P,t0):schedSay(sayTokens(P),t0)}
 function schedSay(tokens,t0){
   var t=t0;
   tokens.forEach(function(k){
@@ -801,7 +819,7 @@ function vocab(){ /* every clip name the app can ask for; used to build voice.js
   var v={},add=function(x){v[x]=1};
   ["maj","min"].forEach(function(m){Object.keys(VOC[m]).forEach(function(id){add(labSay(VOC[m][id],m==="min"))})});
   Object.keys(SAYSYL).forEach(function(k){add(SAYSYL[k])});["Bass","Soprano","In three","In four","ee","and","uh","trip","let","rest"].forEach(add);
-  ORD.forEach(function(o){add(o);add("Bar "+o)});[RNAME,RREST,RCOMBO,RCOMBO6].forEach(function(o){Object.keys(o).forEach(function(k){add(o[k])})});add("tied to");Object.keys(SCLEF).forEach(function(k){add(SCLEF[k].name)});for(var g=-7;g<=7;g++)add(sSigWords(g));for(var ps=-4;ps<=12;ps++)add(sPosWords(ps));SMAJK.forEach(function(k){add("Key of "+k+" major")});SMINK.forEach(function(k){add("Key of "+k+" minor")});["sharp","flat","natural"].forEach(function(k){add("with a "+k)});add("Major key");add("Minor key");QC.forEach(function(q){add(q[1])});INVS.forEach(add);
+  ORD.forEach(function(o){add(o);add("Bar "+o)});[RNAME,RREST,RCOMBO,RCOMBO6].forEach(function(o){Object.keys(o).forEach(function(k){add(o[k])})});add("tied to");["ta","ti","ka","tri","o","la"].forEach(function(w){add("ch:"+w)});Object.keys(SCLEF).forEach(function(k){add(SCLEF[k].name)});for(var g=-7;g<=7;g++)add(sSigWords(g));for(var ps=-4;ps<=12;ps++)add(sPosWords(ps));SMAJK.forEach(function(k){add("Key of "+k+" major")});SMINK.forEach(function(k){add("Key of "+k+" minor")});["sharp","flat","natural"].forEach(function(k){add("with a "+k)});add("Major key");add("Minor key");QC.forEach(function(q){add(q[1])});INVS.forEach(add);
   return Object.keys(v);
 }
 
@@ -945,7 +963,7 @@ function wake(on){try{if(on&&navigator.wakeLock)navigator.wakeLock.request("scre
    app in the background, which it does not do for sounds made note by note. The screen follows the track's clock. */
 function plan(Q,only){
   var segs=[],t=.15;function add(o,d){o.s=t;o.d=d;segs.push(o);t+=d}
-  var ST=Q.type==="s";dry=true;var pl=schedPlay(Q,0),say=(S.speak||ST)&&!only?schedSay(sayTokens(Q),0).dur:0;dry=false;
+  var ST=Q.type==="s";dry=true;var pl=schedPlay(Q,0),say=(S.speak||ST)&&!only?schedAnswer(Q,0).dur:0;dry=false;
   if(only)add({t:"play",pill:0,marks:pl.marks},pl.dur);
   else{
     if(S.home&&!Q.type&&Q.ids[0]!=="I"&&Q.ids[0]!=="i")add({t:"home",pill:-1,a:"Home chord",b:"This is the key."},2); /* user: no need when the progression itself starts on the home chord */
@@ -971,7 +989,7 @@ function render(tr,cb){
   var kc=ctx,km=master;ctx=off;master=off.createGain();master.gain.value=.15*S.vol;
   var comp=off.createDynamicsCompressor();comp.threshold.value=-10;comp.knee.value=10;comp.ratio.value=12;comp.attack.value=.003;comp.release.value=.25;
   master.connect(comp);comp.connect(off.destination);
-  try{tr.segs.forEach(function(g){if(g.t==="home")schedHome(tr.P,g.s);else if(g.t==="play")schedPlay(tr.P,g.s);else if(g.t==="show"&&(S.speak||tr.P.type==="s"))schedSay(sayTokens(tr.P),g.s)})}
+  try{tr.segs.forEach(function(g){if(g.t==="home")schedHome(tr.P,g.s);else if(g.t==="play")schedPlay(tr.P,g.s);else if(g.t==="show"&&(S.speak||tr.P.type==="s"))schedAnswer(tr.P,g.s)})}
   finally{ctx=kc;master=km;live=[]}
   function done(buf){if(fin)return;fin=true;tr.url=URL.createObjectURL(wav(buf));cb(tr)}
   off.oncomplete=function(e){done(e.renderedBuffer)};var pr=off.startRendering();if(pr&&pr.then)pr.then(done,function(){});
@@ -1121,7 +1139,7 @@ function buildSettings(){
   chips($("sClick"),"radio","ck",[{v:true,t:"Keeps clicking while the rhythm plays"},{v:false,t:"Counts in, then stops when the notes start"}],function(v){return S.click===v},function(v){S.click=v;save()});
   chips($("sReps"),"radio","rp",[1,2,3,4].map(function(n){return{v:n,t:TIMES[n-1][0].toUpperCase()+TIMES[n-1].slice(1)}}),function(v){return S.reps===v},function(v){S.reps=v;save()});
   chips($("sBars"),"radio","br",[1,2,3,4,6,8].map(function(n){return{v:n,t:n+(n===1?" bar":" bars")}}),function(v){return S.bars===v},function(v){S.bars=v;save()});
-  chips($("sSay"),"radio","sy",[{v:"values",t:"Note values (quarter, two eighths, half)"},{v:"count",t:"Counting (one, two and, three e and a)"}],function(v){return S.say===v},function(v){S.say=v;save()});
+  chips($("sSay"),"radio","sy",[{v:"values",t:"Note values (quarter, two eighths, half)"},{v:"count",t:"Counting (one, two and, three e and a)"},{v:"chant",t:"Rhythm syllables, in rhythm (ta, ti-ti)"}],function(v){return S.say===v},function(v){S.say=v;save()});
   chips($("sNv"),"radio","nv",[{v:4,t:"4 notes (four voices)"},{v:3,t:"3 notes"},{v:2,t:"2 notes (bass and soprano only)"}],function(v){return S.nv===v},function(v){S.nv=v;save()});
   chips($("sKeys"),"radio","k",[{v:"major",t:"Major"},{v:"minor",t:"Minor"},{v:"mix",t:"Mix of both"}],function(v){return S.keys===v},function(v){S.keys=v;save();buildSettings()});
   chips($("sLen"),"radio","ln",[3,4,5,6,7,8].map(function(n){return{v:n,t:String(n)}}),function(v){return S.len===v},function(v){S.len=v;save()});
