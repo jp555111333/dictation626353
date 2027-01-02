@@ -536,7 +536,7 @@ var BPM={slow:60,med:76,fast:96},BPM6={slow:44,med:56,fast:72}, /* 6/8 counts th
     HOLD={slow:3,med:2.2,fast:1.5};
 var LEVELS_Q=["","1 · major and minor triads","2 · adds diminished and augmented triads","3 · adds inversions of triads","4 · adds dominant, major and minor sevenths","5 · adds half-diminished and diminished sevenths","6 · adds inversions of seventh chords"];
 var INVS=["root position","first inversion","second inversion","third inversion"],LETTERS="CDEFGAB",NATS=[0,2,4,5,7,9,11];
-var LEVELS_N=["","1 · Do, Mi and Sol after I – IV – V7 – I","2 · adds Re and a shorter cadence","3 · all seven notes, adds the plagal cadence","4 · adds longer cadences (ii6, vi, six-four)","5 · cadences with diminished sevenths and the Neapolitan","6 · augmented sixths, no opening tonic, home note alone"];
+var LEVELS_N=["","1 · Do, Mi and Sol after I – IV – V7 – I","2 · adds Re and a shorter cadence","3 · all seven notes, adds the plagal cadence","4 · adds longer cadences (ii6, vi, six-four)","5 · adds cadences with diminished sevenths and the Neapolitan","6 · adds augmented sixths, no opening tonic, home note alone"];
 var LEVELS_S=["","1 · treble clef, at most 1 sharp or flat, on the staff","2 · adds bass clef, up to 2 sharps or flats","3 · up to 4, and one ledger line","4 · adds alto and tenor clefs, up to 7, two ledger lines","5 · the key is named and is close to, but not, the signature's key","6 · the named key can be far from the signature (a foreign key)"];
 var LEVELS=["","1 · I, IV and V","2 · adds ii, vi and V7","3 · adds inversions and the cadential six-four","4 · adds seventh chords and their inversions","5 · adds secondary dominants","6 · adds borrowed chords, Neapolitan and augmented sixths"];
 var TEMPO={slow:2.1,med:1.5,fast:1.0};
@@ -573,10 +573,13 @@ function nSpell(name,pc,deg,minor){var li=(LETTERS.indexOf(name[0])+deg%7)%7,p=(
   return LETTERS[li]+(diff===1?"♯":diff===-1?"♭":"")}
 /* Standard levels 1 to 6 for every game (user asked 1 Jan). For this game a level fixes which notes and which tonicizations are in the draw,
    unless "My own choices" is on. */
-var NALL=[0,1,2,3,4,5,6,7],NLEV=[null,{n:[0,2,4,7],c:["full"]},{n:[0,1,2,4,7],c:["full","short"]},{n:NALL,c:["full","short","plagal"]},{n:NALL,c:["full","short","plagal","ii","vi","c64"]},
-  {n:NALL,c:["ii","vi","c64","dim","dimV","ct","n6"]},{n:NALL,c:["dim","dimOnly","dimV","ct","n6","it6","fr6","ger6","doOnly"]}];
+/* c = every tonicization on the menu at that level: each level keeps all the earlier ones (user, 1 Jan: "adds" must mean the previous
+   ones are still on the menu). f = the ones new at that level; half the questions use one of those, so a high level is not mostly easy cadences. */
+var NALL=[0,1,2,3,4,5,6,7],NNEW=[null,["full"],["short"],["plagal"],["ii","vi","c64"],["dim","dimV","ct","n6"],["dimOnly","it6","fr6","ger6","doOnly"]],
+    NLEV=[null,{n:[0,2,4,7]},{n:[0,1,2,4,7]},{n:NALL},{n:NALL},{n:NALL},{n:NALL}];
+(function(){var all=[];for(var l=1;l<=6;l++){all=all.concat(NNEW[l]);NLEV[l].c=all.slice();NLEV[l].f=NNEW[l]}})();
 function genNote(prev,lv){
-  var NN=S.nOwn?S.nNotes:NLEV[lv].n,NC=S.nOwn?S.nCads:NLEV[lv].c;
+  var NN=S.nOwn?S.nNotes:NLEV[lv].n,NC=S.nOwn?S.nCads:lv>1&&Math.random()<.5?NLEV[lv].f:NLEV[lv].c;
   var pc,deg,pool,cad,minor,name,tonic;
   do{pc=Math.floor(Math.random()*12)}while(prev&&pc===prev.pc);
   do{deg=NN[Math.floor(Math.random()*NN.length)]}while(prev&&NN.length>2&&deg===prev.deg);
