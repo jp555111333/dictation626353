@@ -1,6 +1,6 @@
 # Dictation
 
-Hands-free harmonic dictation. Tap once to begin: each chord progression plays on piano twice, the Roman-numeral answer appears (with the bass and soprano lines in solfège if you want them), and it plays one last time. Then the next one starts by itself.
+Hands-free harmonic dictation. Tap once to begin: each chord progression plays on piano twice, the Roman-numeral answer appears with the soprano and bass lines in solfège, and it plays one last time. Then the next one starts by itself.
 
 There is also rhythm dictation (choose it under Dictation type in Settings): a bar of clicks counts in, then a rhythm is played on one note, and the answer is spoken and drawn. Rhythm has separate settings for the note values in play and for difficulty (rests, dots, syncopation, ties). A third type, chord quality, plays a single chord, names its quality and inversion and shows it on a keyboard.
 

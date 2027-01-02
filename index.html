@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dictation</title>
-<meta name="claude:search" content="Dictation: a hands-free ear-training app for harmonic and rhythm dictation and chord quality identification. It plays a chord progression, a rhythm or a single chord on piano twice, says the answer aloud, shows the Roman numeral answer (optionally with the bass and soprano lines in solfège), then plays it once more. Six difficulty levels, two-, three- or four-note chords, major and minor keys, session by number of progressions or by time, review at the end.">
+<meta name="claude:search" content="Dictation: a hands-free ear-training app for harmonic and rhythm dictation and chord quality identification. It plays a chord progression, a rhythm or a single chord on piano twice, says the answer aloud, shows the Roman numeral answer with the bass and soprano lines in solfège, then plays it once more. Six difficulty levels, two-, three- or four-note chords, major and minor keys, session by number of progressions or by time, review at the end.">
 <meta name="theme-color" content="#f6f0e2" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1d1a17" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.json">
@@ -126,8 +126,6 @@ h1 span{color:var(--rose)}
   <p id="sum"></p>
   <div class="row" style="margin-bottom:12px">
     <button class="btn main" id="again">New session</button>
-    <button class="btn" id="tBass" aria-pressed="false">Bass solfège</button>
-    <button class="btn" id="tSop" aria-pressed="false">Soprano solfège</button>
   </div>
   <div id="list"></div>
 </section>
@@ -157,7 +155,7 @@ h1 span{color:var(--rose)}
   <fieldset class="onlyN" id="fNNote"><legend>Notes</legend><div class="row" style="margin-bottom:8px"><button type="button" class="btn small" id="nNoteAll">Select all</button><button type="button" class="btn small" id="nNoteTwo">Deselect all but two</button></div><div class="chips" id="sNNote"></div></fieldset>
   <fieldset id="fReps"><legend>Play times</legend><div class="chips" id="sReps"></div></fieldset>
   <fieldset><legend>Tempo</legend><div class="chips" id="sTempo"></div></fieldset>
-  <fieldset class="onlyC"><legend>The answer also shows</legend><div class="chips" id="sLines"></div></fieldset>
+  <fieldset class="onlyC"><legend>The voice also says</legend><div class="chips" id="sLines"></div></fieldset>
   <fieldset id="fMinor"><legend>Minor syllables</legend><div class="chips" id="sMinor"></div></fieldset>
   <fieldset><legend>Extras</legend><div class="chips" id="sExtra"></div></fieldset>
   <fieldset><legend>Session length</legend><div class="chips" id="sBy"></div>
@@ -907,8 +905,8 @@ function renderAns(el,P,shown){
   if(P.type==="r")return renderR(el,P,shown);
   if(P.type==="q")return renderQ(el,P,shown);
   if(P.type==="s")return renderS(el,P,shown);
-  var h="",sop=shown&&S.sop?line(P,"sop"):null,bas=shown&&S.bass?line(P,"bass"):null;
-  if(sop||bas)h+='<div class="cap">'+(sop?"<b>Soprano above</b>":"")+(sop&&bas?" · ":"")+(bas?"Bass below":"")+"</div>";
+  var h="",sop=shown?line(P,"sop"):null,bas=shown?line(P,"bass"):null; /* user asked 2 Jan: the solfège of the top and bottom notes is always shown with a progression. S.bass and S.sop now only decide whether the voice reads those lines aloud. */
+  if(sop||bas)h+='<div class="cap">'+"<b>Soprano above</b> · Bass below"+"</div>";
   P.chs.forEach(function(c,i){h+='<div class="col" data-i="'+i+'">'+(sop?'<span class="sop">'+sop[i]+"</span>":"")+
     '<span class="rn'+(shown?"":" q")+'">'+(shown?labHTML(c.lab):"?")+"</span>"+(bas?'<span class="bas">'+bas[i]+"</span>":"")+"</div>"});
   var n=P.chs.length;el.innerHTML=h;el.className="ans"+(n===5||n===6?" many":"");el.style.setProperty("--n",n<=6?n:Math.ceil(n/2));
@@ -1084,12 +1082,10 @@ function pause(on){
 }
 function finish(){
   var secs=elapsed();hush();stopTrack();wake(false);state="done";pre=null;wantPre=null;
-  var n=sess.list.length,r=S.type!=="chords"&&S.type!=="mix";$("sum").textContent=n+" "+NOUN[S.type]+(n===1?"":"s")+" in "+fmt(secs)+" · "+tagText()+". Tap Play to hear any of them again.";$("tBass").hidden=$("tSop").hidden=r;
+  var n=sess.list.length,r=S.type!=="chords"&&S.type!=="mix";$("sum").textContent=n+" "+NOUN[S.type]+(n===1?"":"s")+" in "+fmt(secs)+" · "+tagText()+". Tap Play to hear any of them again.";
   $("topBtn").textContent="Settings";renderList();view("results");
 }
 function renderList(){
-  $("tBass").setAttribute("aria-pressed",S.bass);$("tSop").setAttribute("aria-pressed",S.sop);
-  $("tBass").textContent=(S.bass?"✓ ":"")+"Bass solfège";$("tSop").textContent=(S.sop?"✓ ":"")+"Soprano solfège";
   var L=$("list");L.innerHTML="";
   sess.list.forEach(function(p,i){var d=document.createElement("div");d.className="item";
     d.innerHTML='<div class="head"><b>'+(i+1)+" · "+keyName(p)+(S.spread||levelsVary()?" · L"+p.lv:"")+'</b><button class="btn small" data-i="'+i+'">Play</button></div><div class="ans"></div>';
@@ -1149,9 +1145,9 @@ function buildSettings(){
   chips($("sKeys"),"radio","k",[{v:"major",t:"Major"},{v:"minor",t:"Minor"},{v:"mix",t:"Mix of both"}],function(v){return S.keys===v},function(v){S.keys=v;save();buildSettings()});
   chips($("sLen"),"radio","ln",[3,4,5,6,7,8].map(function(n){return{v:n,t:String(n)}}),function(v){return S.len===v},function(v){S.len=v;save()});
   chips($("sTempo"),"radio","tp",[{v:"slow",t:"Slow"},{v:"med",t:"Medium"},{v:"fast",t:"Fast"}],function(v){return S.tempo===v},function(v){S.tempo=v;save()});
-  chips($("sLines"),"checkbox","li",[{v:"bass",t:"What the bass did, in solfège"},{v:"sop",t:"What the soprano did, in solfège"}],function(v){return S[v]},function(v,on){S[v]=on;save();buildSettings()});
+  chips($("sLines"),"checkbox","li",[{v:"bass",t:"The bass line, in solfège"},{v:"sop",t:"The soprano line, in solfège"}],function(v){return S[v]},function(v,on){S[v]=on;save();buildSettings()});
   chips($("sMinor"),"radio","m",[{v:"do",t:"Do-based (Do Re Me Fa Sol Le Te)"},{v:"la",t:"La-based (La Ti Do Re Mi Fa Sol)"}],function(v){return S.minor===v},function(v){S.minor=v;save();buildSettings()});
-  $("fMinor").hidden=MX?S.keys==="major":R||QT||S.keys==="major"||!(S.bass||S.sop||NT||ST);
+  $("fMinor").hidden=MX?S.keys==="major":R||QT||S.keys==="major";
   chips($("sExtra"),"checkbox","ex",(R||QT||NT||ST||(MX&&S.mix.indexOf("chords")<0)?[]:[{v:"home",t:"Sound the home chord first when a progression starts on another chord"}]).concat([{v:"speak",t:"Say the answer aloud"}]),function(v){return S[v]},function(v,on){S[v]=on;save()});
   chips($("sBy"),"radio","by",[{v:"count",t:"A number of problems"},{v:"time",t:"A length of time"}],function(v){return S.by===v},function(v){S.by=v;save();buildSettings()});
   $("lCount").hidden=S.by!=="count";$("lMins").hidden=S.by!=="time";
@@ -1205,8 +1201,6 @@ $("nCadOne").addEventListener("click",function(){S.nCads=[S.nCads[0]];save();bui
 $("nNoteAll").addEventListener("click",function(){S.nNotes=[0,1,2,3,4,5,6,7];save();buildSettings()});
 $("nNoteTwo").addEventListener("click",function(){S.nNotes=S.nNotes.slice(0,2);save();buildSettings()});
 $("again").addEventListener("click",function(){stopReview();idle()});
-$("tBass").addEventListener("click",function(){S.bass=!S.bass;save();stopReview();renderList()});
-$("tSop").addEventListener("click",function(){S.sop=!S.sop;save();stopReview();renderList()});
 $("list").addEventListener("click",function(e){var b=e.target.closest("button[data-i]");if(!b)return;
   var i=+b.dataset.i,was=playing;stopReview();if(was===i)return;
   audio();player();playing=i;b.textContent="Stop";var el=b.closest(".item").querySelector(".ans");
