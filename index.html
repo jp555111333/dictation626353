@@ -85,6 +85,9 @@ h1 span{color:var(--rose)}
 #about legend .nm{flex:none}
 #about legend .sum{font-weight:400;color:var(--soft);font-size:.9rem;margin-left:auto;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 #about fieldset:not(.shut) legend .sum{display:none}
+.grow{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:8px 8px 0 0;background:var(--rung);padding:6px 8px 6px 10px;margin-top:6px}.grow label{flex:1;min-width:0;cursor:pointer;padding:4px 0}.grow input{accent-color:var(--rose);margin-right:7px}.grow b{width:1.4em;text-align:center}.grow .btn{min-width:2.4em;background:var(--card)}
+.gdesc{border:1px solid var(--line);border-top:0;border-radius:0 0 8px 8px;padding:4px 10px 6px;font-size:.88rem;color:var(--soft)}.grow.off,.grow.off+.gdesc{opacity:.55}
+#sLevel .btn.on{background:var(--ink);color:var(--card);border-color:var(--ink)}
 .adj{display:flex;align-items:center;gap:8px;margin-bottom:6px}.adj span{flex:1;min-width:0}.adj b{width:2em;text-align:center}.adj i{font-style:normal;color:var(--soft);font-size:.9rem;width:4.2em;text-align:right}.adj .btn{min-width:2.4em}
 .shead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:4px}
 .shead h2{margin:0!important}
@@ -132,9 +135,8 @@ h1 span{color:var(--rose)}
 <section class="card" id="about" hidden>
   <div class="shead"><h2>Settings</h2><button class="btn main" id="doneTop">Done</button></div>
   <p class="hint">Tap a heading to open it.</p>
-  <fieldset><legend>Dictation type</legend><div class="row" style="margin-bottom:8px"><button type="button" class="btn small" id="tAll">Select all</button><button type="button" class="btn small" id="tOne">Deselect all but one</button></div><div class="chips" id="sType"></div><p style="margin:8px 0 0">Tick one, or several for a random one each question.</p></fieldset>
-  <fieldset id="fLevel"><legend id="lvLegend">Level</legend><div class="chips" id="sLevel"></div><div class="chips" id="sSpread" style="margin-top:8px"></div></fieldset>
-  <fieldset class="onlyM"><legend>Adjust each game</legend><p style="margin:0 0 8px">Make one game easier or harder than the session level.</p><div id="sAdj"></div></fieldset>
+  <fieldset id="fType"><legend>Dictation type</legend><div class="chips" style="margin-bottom:10px"><label><input type="checkbox" id="iMix">Mix: a random game for each question</label><button type="button" class="btn small" id="tAll">Select all</button></div><div id="sType"></div></fieldset>
+  <fieldset id="fLevel"><legend id="lvLegend">Level</legend><p style="margin:0 0 8px">Each game has its own level, beside its name under Dictation type. These buttons set every game to the same level at once.</p><div class="row" id="sLevel"></div><div class="chips" id="sSpread" style="margin-top:10px"></div></fieldset>
   <fieldset class="onlyR"><legend>Note values</legend><div class="chips" id="sRv"></div><div class="chips" id="sTrip" style="margin-top:6px"></div></fieldset>
   <fieldset class="onlyR"><legend>Metronome</legend><div class="chips" id="sClick"></div></fieldset>
   <fieldset class="onlyR"><legend>Meter</legend><div class="chips" id="sMeter"></div></fieldset>
@@ -170,7 +172,7 @@ h1 span{color:var(--rose)}
   <p>Rhythm dictation works the same way. One bar of clicks counts you in, then the rhythm is played on a single piano note, and the answer is spoken and drawn bar by bar before the last playing. Two settings shape it separately. Note values says which notes are in play (down to quarters, eighths or sixteenths, with or without triplets). Difficulty says how they are placed: 1 has every note landing squarely; 2 adds rests on the beat and dotted halves; 3 adds dotted notes and off-beat entries after a rest; 4 adds syncopation and ties inside the half bar; 5 adds ties across the middle of the bar and off-beat rests; 6 adds ties across the bar line. So a rhythm of only halves, quarters and eighths can still be hard. The meter can be 4/4, 3/4 or 6/8. In 6/8 the beat is the dotted quarter, the count-in is six eighth clicks, the notes go down to eighths at least, and there are no triplets.</p>
   <p>Chord quality works the same way with a single chord: it plays twice, its quality is spoken and shown together with a keyboard picture of its notes, and it plays once more. Its levels: 1 has major and minor triads; 2 adds diminished and augmented; 3 adds inversions of triads; 4 adds dominant, major and minor sevenths; 5 adds half-diminished and diminished sevenths; 6 adds inversions of seventh chords. The augmented triad and the diminished seventh are never inverted, because their inversions sound the same. With the notes spread out, the upper notes are shuffled so that any note of the chord may be on top: only the bass tells you the inversion.</p>
   <p>Solfège note is the Solfège Ear Trainer's quiz with nothing to press. A tonicization tells your ear where home is, then one note sounds. That pair plays twice, the note's syllable is spoken and shown with the key, and the pair plays once more. Tick the tonicization patterns and the scale steps you want in the draw; each question picks one of each at random in a new key. In minor keys the notes come from the natural minor scale, while the dominant chords keep the raised seventh. High Do is spoken as "Do".</p>
-  <p>Tick more than one dictation type and each question is one of them, picked at random (never the same one three times running). Every game has levels 1 to 6, and the one Level you pick is used by all of them, so a mixed session is at one difficulty. With "Around this level" each question's level is drawn afresh: half the time the level itself, one in five each for one level easier and one harder, one in twenty each for two away. Everything a level does not decide stays yours to set (length, tempo, key, note values, meter and so on). In Solfège note and Staff reading the level decides the notes and patterns, or the clefs, sharps and flats and ledger lines; switch those to "My own choices" to use your own lists. When several games are ticked, Adjust each game moves one game up or down from the session level, for the ones you find easier or harder than the rest.</p>
+  <p>Under Dictation type, with Mix off you pick one game. Turn Mix on and tick two or more: each question is one of them, picked at random (never the same one three times running). Every game has its own level, 1 to 6, shown beside its name under Dictation type with minus and plus buttons; the line under each game says what its level means. The Level group sets every game to the same level in one tap, for a session at one difficulty, and you can then move any single game up or down for the ones you find easier or harder. With "Around this level" each question's level is drawn afresh around its game's level: half the time the level itself, one in five each for one level easier and one harder, one in twenty each for two away. Everything a level does not decide stays yours to set (length, tempo, key, note values, meter and so on). In Solfège note and Staff reading the level decides the notes and patterns, or the clefs, sharps and flats and ledger lines; switch those to "My own choices" to use your own lists.</p>
   <p>Staff reading is the Solfège Trainer spoken aloud, to practise picturing the staff. The voice says the clef, the key signature, whether the key is major or minor when both are in play, and where the note sits ("Treble clef. Two flats. Note is on the third line."). After the thinking time it says the syllable, and the staff is drawn on the screen and in the review. Lines and spaces are counted from the bottom.</p>
   <p>It keeps going with the phone locked or the app in the background. The lock screen shows play, pause and next: next skips ahead exactly as a tap on the screen does. The answers are spoken by a recorded voice that is part of the app, so they are heard in the background too.</p>
   <p>Only these settings are saved, in this browser. Nothing is tracked or sent anywhere. Piano notes are recordings from the Fluid R3 GM soundfont (Creative Commons Attribution 3.0), prepared by the midi-js-soundfonts project. The spoken answers were made with the Piper speech system and its LibriTTS voice (Creative Commons Attribution 4.0). Clefs, sharps, flats and noteheads are outlines from the Bravura font (SIL Open Font License).</p>
@@ -631,7 +633,7 @@ function renderS(el,P,shown){
 }
 
 /* ---------- settings ---------- */
-var S={nNotes:[0,2,4,7],nCads:["full"],level:1,nv:4,keys:"major",len:4,tempo:"med",bass:false,sop:false,minor:"do",speak:true,home:true,by:"count",count:5,mins:10,gap:2,next:2,sound:"piano",vol:6,type:"chords",meter:"4",bars:2,say:"values",click:true,arp:false,rv:"e",trip:false,reps:2,open:false,mix:["chords","rhythm","quality","note","staff"],sClefs:["treble","bass","alto","tenor"],sLedger:true,think:4,spread:false,nOwn:false,sOwn:false,adj:{}};
+var S={nNotes:[0,2,4,7],nCads:["full"],level:1,nv:4,keys:"major",len:4,tempo:"med",bass:false,sop:false,minor:"do",speak:true,home:true,by:"count",count:5,mins:10,gap:2,next:2,sound:"piano",vol:6,type:"chords",meter:"4",bars:2,say:"values",click:true,arp:false,rv:"e",trip:false,reps:2,open:false,mix:["chords","rhythm","quality","note","staff"],sClefs:["treble","bass","alto","tenor"],sLedger:true,think:4,spread:false,nOwn:false,sOwn:false,lv:{chords:1,rhythm:1,quality:1,note:1,staff:1}};
 var GAMES={chords:"Chord progressions",rhythm:"Rhythm",quality:"Chord quality",note:"Solfège note",staff:"Staff reading"},GAME_OF={r:"rhythm",q:"quality",n:"note",s:"staff"};
 function int(v,lo,hi,d){v=Math.round(+v);return v>=lo&&v<=hi?v:d}
 try{var sv=JSON.parse(localStorage.getItem("progression-trainer-settings"));if(sv&&typeof sv==="object"){
@@ -641,7 +643,8 @@ try{var sv=JSON.parse(localStorage.getItem("progression-trainer-settings"));if(s
   if(sv.by==="time")S.by="time";S.count=int(sv.count,1,200,5);if(!(sv.v>=4)&&S.count===10)S.count=5; /* user asked 1 Jan for 5 as the default; settings still on the old default of 10 follow */S.mins=int(sv.mins,1,180,10);
   S.gap=int(sv.gap,0,120,2);S.next=int(sv.next,0,120,2);if(!(sv.v>=3)&&S.gap===4&&S.next===4){S.gap=2;S.next=2} /* user asked 29 Dec for 2 and 2 as the default; settings still on the old default follow */if(sv.sound==="synth")S.sound="synth";S.vol=int(sv.vol,1,10,6);
   if(sv.type==="rhythm"||sv.type==="quality"||sv.type==="note"||sv.type==="mix"||sv.type==="staff")S.type=sv.type;
-  if(Array.isArray(sv.sClefs)){var sc=Object.keys(SCLEF).filter(function(k){return sv.sClefs.indexOf(k)>=0});if(sc.length)S.sClefs=sc}S.sLedger=sv.sLedger!==false;S.spread=!!sv.spread;if(sv.adj&&typeof sv.adj==="object")Object.keys(GAMES).forEach(function(g){var a=int(sv.adj[g],-5,5,0);if(a)S.adj[g]=a});S.nOwn=!!sv.nOwn;S.sOwn=!!sv.sOwn;S.think=int(sv.think,0,120,4);
+  if(Array.isArray(sv.sClefs)){var sc=Object.keys(SCLEF).filter(function(k){return sv.sClefs.indexOf(k)>=0});if(sc.length)S.sClefs=sc}S.sLedger=sv.sLedger!==false;S.spread=!!sv.spread;Object.keys(GAMES).forEach(function(g){ /* each game's own level (user asked 1 Jan, like the math app); older settings had one level and offsets */
+    S.lv[g]=sv.lv&&typeof sv.lv==="object"?int(sv.lv[g],1,6,S.level):Math.max(1,Math.min(6,S.level+(sv.adj&&typeof sv.adj==="object"?int(sv.adj[g],-5,5,0):0)))});S.nOwn=!!sv.nOwn;S.sOwn=!!sv.sOwn;S.think=int(sv.think,0,120,4);
   if(Array.isArray(sv.mix)){var mx=Object.keys(GAMES).filter(function(k){return sv.mix.indexOf(k)>=0});if(mx.length>=2)S.mix=mx}
   (function(){var a=sv.nNotes,c=sv.nCads,e;
     if(!Array.isArray(a)||!Array.isArray(c)){try{e=JSON.parse(localStorage.getItem("solfege-ear-settings"))||{}}catch(x){e={}} /* first time: start from the Solfège Ear Trainer's own choices, if it has been used on this device */
@@ -876,17 +879,17 @@ function keyName(P){if(P.type==="s")return P.key+": the note is "+P.letter+", "+
 var state="idle",sess=null,P=null,paused=false,shownAt=0,lastIds=null,lastPc=-1,wakeLock=null;
 /* the level of the next problem: the chosen one, or (option) drawn around it like a bell curve: 50% the level itself,
    20% each for one easier and one harder, 5% each for two away; what falls outside 1 to 6 is shared among the rest */
-function pickLevel(){
-  if(!S.spread)return S.level;
-  var w=[],tot=0,l,r;for(l=1;l<=6;l++){var d=Math.abs(l-S.level);w[l]=d===0?50:d===1?20:d===2?5:0;tot+=w[l]}
-  r=Math.random()*tot;for(l=1;l<=6;l++){r-=w[l];if(r<0)return l}return S.level;
+function pickLevel(g){
+  var base=S.lv[g]||1;if(!S.spread)return base;
+  var w=[],tot=0,l,r;for(l=1;l<=6;l++){var d=Math.abs(l-base);w[l]=d===0?50:d===1?20:d===2?5:0;tot+=w[l]}
+  r=Math.random()*tot;for(l=1;l<=6;l++){r-=w[l];if(r<0)return l}return base;
 }
-function makeProblem(){var X=makeProblem1(pickLevel());return X}
-function makeProblem1(LV){
+function makeProblem(){return makeProblem1()}
+function makeProblem1(){var LV;
   var T=S.type;
   if(T==="mix"){ /* user asked 1 Jan: one mode that picks a random game for each question; never the same game three times running */
     do{T=S.mix[Math.floor(Math.random()*S.mix.length)]}while(T===mixLast[0]&&T===mixLast[1]);mixLast=[T,mixLast[0]]}
-  if(S.type==="mix")LV=Math.max(1,Math.min(6,LV+(S.adj[T]||0)));
+  LV=pickLevel(T);
   if(T==="note"){var N=genNote(lastN,LV);N.lv=LV;lastN=N;return N}
   if(T==="staff"){var SP=genStaff(lastS,LV);SP.lv=LV;lastS=SP;return SP}
   if(T==="quality"){var Q=genQuality(LV,lastQ,S.open);Q.level=Q.lv=LV;lastQ=Q;return Q}
@@ -907,7 +910,8 @@ function meta(){
   $("tag").textContent=sess&&P&&(S.type==="mix"||S.spread)?GAMES[GAME_OF[P.type]||"chords"]+" · level "+P.lv:tagText();
 }
 var NOUN={chords:"progression",rhythm:"rhythm",quality:"chord",note:"note",staff:"note",mix:"problem"};
-function tagText(){if(S.type==="mix")return"Level "+S.level+(S.spread?" (varies)":"")+" · mix of "+S.mix.length+" games";return"Level "+S.level+(S.spread?" (varies)":"")+" · "+what()}
+function levelsVary(){return S.type==="mix"&&S.mix.some(function(g){return S.lv[g]!==S.lv[S.mix[0]]})}
+function tagText(){var v=S.spread?" (varies)":"";if(S.type==="mix")return(levelsVary()?"Mixed levels":"Level "+S.lv[S.mix[0]]+v)+" · mix of "+S.mix.length+" games";return"Level "+S.lv[S.type]+v+" · "+what()}
 function what(){return S.type==="staff"?"staff reading, spoken":S.type==="note"?"solfège note, "+(S.keys==="mix"?"major and minor":S.keys):S.type==="quality"?"chord quality":S.type==="rhythm"?"rhythm, "+(S.meter==="mix"?"3/4 and 4/4":S.meter==="6"?"6/8":S.meter+"/4"):S.nv+"-note chords"}
 function set(a,b){$("prompt").textContent=a;$("detail").textContent=b||""}
 var TIMES=["once","twice","three times","four times"];
@@ -1046,7 +1050,7 @@ function renderList(){
   $("tBass").textContent=(S.bass?"✓ ":"")+"Bass solfège";$("tSop").textContent=(S.sop?"✓ ":"")+"Soprano solfège";
   var L=$("list");L.innerHTML="";
   sess.list.forEach(function(p,i){var d=document.createElement("div");d.className="item";
-    d.innerHTML='<div class="head"><b>'+(i+1)+" · "+keyName(p)+(S.spread||(S.type==="mix"&&S.mix.some(function(g){return S.adj[g]}))?" · L"+p.lv:"")+'</b><button class="btn small" data-i="'+i+'">Play</button></div><div class="ans"></div>';
+    d.innerHTML='<div class="head"><b>'+(i+1)+" · "+keyName(p)+(S.spread||levelsVary()?" · L"+p.lv:"")+'</b><button class="btn small" data-i="'+i+'">Play</button></div><div class="ans"></div>';
     renderAns(d.lastElementChild,p,true);L.appendChild(d)});
 }
 var mixLast=[],lastS=null,lastR=null,playing=-1,lastQ=null,lastN=null;
@@ -1080,17 +1084,17 @@ function buildSettings(){
   for(var q=0;q<els.length;q++)els[q].hidden=MX?!["chords","rhythm","quality","note","staff"].some(function(g){return S.mix.indexOf(g)>=0&&els[q].classList.contains({chords:"onlyC",rhythm:"onlyR",quality:"onlyQ",note:"onlyN",staff:"onlyS"}[g])})&&!els[q].classList.contains("onlyM"):!els[q].classList.contains(cls);
   if(!S.nOwn)$("fNCad").hidden=$("fNNote").hidden=true;if(!S.sOwn)$("fSClef").hidden=$("fSLed").hidden=true;
   /* user asked 1 Jan: in a mix each game's level can be nudged on its own, because some come easier than others */
-  var ah="";S.mix.forEach(function(g){var v=S.adj[g]||0,e=Math.max(1,Math.min(6,S.level+v));
-    ah+='<div class="adj"><span>'+GAMES[g]+'</span><button type="button" class="btn small" data-g="'+g+'" data-d="-1" aria-label="'+GAMES[g]+' easier">−</button><b>'+(v>0?"+"+v:v<0?"−"+(-v):"0")+'</b><button type="button" class="btn small" data-g="'+g+'" data-d="1" aria-label="'+GAMES[g]+' harder">+</button><i>level '+e+"</i></div>"});
-  $("sAdj").innerHTML=ah;
   chips($("sOpen"),"radio","op",[{v:false,t:"Close together"},{v:true,t:"Spread out, any chord note on top (listen to the bass)"}],function(v){return S.open===v},function(v){S.open=v;save()});
   chips($("sArp"),"radio","ar",[{v:false,t:"All notes together"},{v:true,t:"Together, then one note at a time"}],function(v){return S.arp===v},function(v){S.arp=v;save()});
-  /* user asked 1 Jan: the dictation type is a set of tick boxes. One ticked = that game; several = a random one of them for each question. */
-  chips($("sType"),"checkbox","ty",[{v:"chords",t:"Chord progressions"},{v:"rhythm",t:"Rhythm"},{v:"quality",t:"Chord quality"},{v:"note",t:"Solfège note (after a tonicization)"},{v:"staff",t:"Staff reading, spoken (clef, key signature, note)"}],function(v){return MX?S.mix.indexOf(v)>=0:S.type===v},function(v,on,inp){
-    var set=Object.keys(GAMES).filter(function(k){return k===v?on:(MX?S.mix.indexOf(k)>=0:S.type===k)});
-    if(!set.length){inp.checked=true;return}
-    if(set.length===1)S.type=set[0];else{S.type="mix";S.mix=set}
-    save();buildSettings()});
+  /* Dictation type, like the math app (user asked 1 Jan): a Mix switch. Mix off: the boxes look like tick boxes but only one can be on.
+     Mix on: tick any two or more and each question is a random one of them. Every game has its own level beside it. */
+  var DESC={chords:LEVELS,rhythm:LEVELS_R,quality:LEVELS_Q,note:LEVELS_N,staff:LEVELS_S},NAMES={chords:"Chord progressions",rhythm:"Rhythm",quality:"Chord quality",note:"Solfège note",staff:"Staff reading, spoken"},th="";
+  Object.keys(GAMES).forEach(function(g){var on=MX?S.mix.indexOf(g)>=0:S.type===g,l=S.lv[g];
+    th+='<div class="grow'+(on?"":" off")+'"><label><input type="checkbox" data-game="'+g+'"'+(on?" checked":"")+">"+NAMES[g]+'</label><button type="button" class="btn small" data-g="'+g+'" data-d="-1" aria-label="'+NAMES[g]+' easier">−</button><b>'+l+'</b><button type="button" class="btn small" data-g="'+g+'" data-d="1" aria-label="'+NAMES[g]+' harder">+</button></div><div class="gdesc">Level '+l+": "+DESC[g][l].replace(/^\d · /,"")+"</div>"});
+  $("sType").innerHTML=th;$("iMix").checked=MX;$("tAll").hidden=!MX;
+  var same=Object.keys(GAMES).every(function(g){return S.lv[g]===S.lv.chords}),lh="";
+  for(var n6=1;n6<=6;n6++)lh+='<button type="button" class="btn small'+(same&&S.lv.chords===n6?" on":"")+'" data-all="'+n6+'">'+n6+"</button>";
+  $("sLevel").innerHTML=lh;
   chips($("sMeter"),"radio","mt",[{v:"4",t:"4/4"},{v:"3",t:"3/4"},{v:"mix",t:"Mix of 3/4 and 4/4"},{v:"6",t:"6/8 (compound)"}],function(v){return S.meter===v},function(v){S.meter=v;save()});
   chips($("sRv"),"radio","rv",[{v:"q",t:"Quarters and longer"},{v:"e",t:"Eighths and longer"},{v:"s",t:"Sixteenths and longer"}],function(v){return S.rv===v},function(v){S.rv=v;save()});
   chips($("sTrip"),"checkbox","tr",[{v:"trip",t:"Include triplets"}],function(v){return S[v]},function(v,on){S[v]=on;save()});
@@ -1098,8 +1102,6 @@ function buildSettings(){
   chips($("sReps"),"radio","rp",[1,2,3,4].map(function(n){return{v:n,t:TIMES[n-1][0].toUpperCase()+TIMES[n-1].slice(1)}}),function(v){return S.reps===v},function(v){S.reps=v;save()});
   chips($("sBars"),"radio","br",[1,2,3,4,6,8].map(function(n){return{v:n,t:n+(n===1?" bar":" bars")}}),function(v){return S.bars===v},function(v){S.bars=v;save()});
   chips($("sSay"),"radio","sy",[{v:"values",t:"Note values (quarter, two eighths, half)"},{v:"count",t:"Counting (one, two and, three e and a)"}],function(v){return S.say===v},function(v){S.say=v;save()});
-  ($("lvLegend").querySelector(".nm")||$("lvLegend")).textContent=R?"Difficulty":"Level";
-  chips($("sLevel"),"radio","lv",[1,2,3,4,5,6].map(function(n){return{v:n,t:MX?["","1 · easiest","2","3","4","5","6 · hardest"][n]:(R?LEVELS_R:QT?LEVELS_Q:NT?LEVELS_N:ST?LEVELS_S:LEVELS)[n]}}),function(v){return S.level===v},function(v){S.level=v;save()});
   chips($("sNv"),"radio","nv",[{v:4,t:"4 notes (four voices)"},{v:3,t:"3 notes"},{v:2,t:"2 notes (bass and soprano only)"}],function(v){return S.nv===v},function(v){S.nv=v;save()});
   chips($("sKeys"),"radio","k",[{v:"major",t:"Major"},{v:"minor",t:"Minor"},{v:"mix",t:"Mix of both"}],function(v){return S.keys===v},function(v){S.keys=v;save();buildSettings()});
   chips($("sLen"),"radio","ln",[3,4,5,6,7,8].map(function(n){return{v:n,t:String(n)}}),function(v){return S.len===v},function(v){S.len=v;save()});
@@ -1125,10 +1127,17 @@ $("pause").addEventListener("click",function(){pause(!paused)});
 $("topBtn").addEventListener("click",function(){
   if(state==="run"){if(sess.list.length)finish();else idle()}
   else{stopReview();hush();state="idle";buildSettings();view("about")}});
-$("sAdj").addEventListener("click",function(e){var b=e.target.closest("button[data-g]");if(!b)return;var g=b.dataset.g,v=(S.adj[g]||0)+(+b.dataset.d);
-  if(S.level+v<1||S.level+v>6)return;S.adj[g]=v;save();buildSettings()});
+$("sType").addEventListener("change",function(e){var g=e.target.dataset&&e.target.dataset.game;if(!g)return;
+  if(S.type!=="mix")S.type=g; /* one at a time: it looks like a tick but works like a bullet */
+  else{var set=Object.keys(GAMES).filter(function(k){return k===g?e.target.checked:S.mix.indexOf(k)>=0});if(set.length>=2)S.mix=set}
+  save();buildSettings()});
+$("sType").addEventListener("click",function(e){var b=e.target.closest("button[data-g]");if(!b)return;var g=b.dataset.g,v=S.lv[g]+(+b.dataset.d);if(v<1||v>6)return;S.lv[g]=v;save();buildSettings()});
+$("sLevel").addEventListener("click",function(e){var b=e.target.closest("button[data-all]");if(!b)return;Object.keys(GAMES).forEach(function(g){S.lv[g]=+b.dataset.all});save();buildSettings()});
+$("iMix").addEventListener("change",function(){
+  if($("iMix").checked){S.type="mix";S.mix=Object.keys(GAMES)} /* turning Mix on ticks every game at first */
+  else if(S.type==="mix")S.type=S.mix[0];
+  save();buildSettings()});
 $("tAll").addEventListener("click",function(){S.type="mix";S.mix=Object.keys(GAMES);save();buildSettings()});
-$("tOne").addEventListener("click",function(){if(S.type==="mix")S.type=S.mix[0];save();buildSettings()}); /* keeps the first one that was ticked */
 $("done").addEventListener("click",idle);$("doneTop").addEventListener("click",idle);
 /* every group in Settings folds away (user asked 1 Jan): shut by default, the heading shows the current choice, a tap opens it */
 function sums(){
@@ -1141,7 +1150,7 @@ function sums(){
       if(x.type==="radio"||x.type==="checkbox"){if(x.checked)out.push(lab.textContent.trim().split(" (")[0].split(" · ")[0])}
       else out.push(x.value)}
     var nbox=f.querySelectorAll("input[type=checkbox]").length;
-    sm.textContent=f.id==="fHow"?"":f.querySelector("#sAdj")?(S.mix.filter(function(g){return S.adj[g]}).length||"none")+" changed":nbox>3&&out.length>2?(out.length===nbox?"All "+nbox:out.length+" chosen"):out.length?out.join(", "):nbox?"none":"";
+    sm.textContent=f.id==="fHow"?"":f.id==="fType"?(S.type==="mix"?"Mix of "+S.mix.length:GAMES[S.type]+", level "+S.lv[S.type]):f.id==="fLevel"?(Object.keys(GAMES).every(function(g){return S.lv[g]===S.lv.chords})?"all at "+S.lv.chords:"set per game")+(S.spread?", varies":""):nbox>3&&out.length>2?(out.length===nbox?"All "+nbox:out.length+" chosen"):out.length?out.join(", "):nbox?"none":"";
     lg.setAttribute("aria-expanded",!f.classList.contains("shut"))}
 }
 function fold(e){var lg=e.target.closest&&e.target.closest("#about legend");if(!lg)return;if(e.type==="keydown"){if(e.key!=="Enter"&&e.key!==" ")return;e.preventDefault()}
