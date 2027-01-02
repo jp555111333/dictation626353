@@ -652,7 +652,7 @@ function renderS(el,P,shown){
 }
 
 /* ---------- settings ---------- */
-var S={nNotes:[0,2,4,7],nCads:["full"],level:1,nv:4,keys:"major",len:4,tempo:"med",bass:false,sop:false,minor:"do",speak:true,home:true,by:"count",count:5,mins:10,gap:2,next:2,sound:"piano",vol:6,type:"chords",meter:"4",bars:2,say:"values",click:true,arp:false,rv:"e",trip:false,reps:2,open:false,mix:["chords","rhythm","quality","note","staff"],sClefs:["treble","bass","alto","tenor"],sLedger:true,sNamed:"off",think:4,spread:false,nOwn:false,sOwn:false,lv:{chords:1,rhythm:1,quality:1,note:1,staff:1}};
+var S={nNotes:[0,2,4,7],nCads:["full"],level:1,nv:4,keys:"major",len:4,tempo:"med",bass:false,sop:false,minor:"do",speak:true,home:true,by:"count",count:5,mins:10,gap:2,next:2,sound:"piano",vol:6,type:"chords",meter:"4",bars:2,say:"values",click:false,arp:false,rv:"e",trip:false,reps:2,open:false,mix:["chords","rhythm","quality","note","staff"],sClefs:["treble","bass","alto","tenor"],sLedger:true,sNamed:"off",think:8,spread:false,nOwn:false,sOwn:false,lv:{chords:1,rhythm:1,quality:1,note:1,staff:1}};
 var GAMES={chords:"Chord progressions",rhythm:"Rhythm",quality:"Chord quality",note:"Solfège note",staff:"Staff reading"},GAME_OF={r:"rhythm",q:"quality",n:"note",s:"staff"};
 function int(v,lo,hi,d){v=Math.round(+v);return v>=lo&&v<=hi?v:d}
 try{var sv=JSON.parse(localStorage.getItem("progression-trainer-settings"));if(sv&&typeof sv==="object"){
@@ -663,14 +663,14 @@ try{var sv=JSON.parse(localStorage.getItem("progression-trainer-settings"));if(s
   S.gap=int(sv.gap,0,120,2);S.next=int(sv.next,0,120,2);if(!(sv.v>=3)&&S.gap===4&&S.next===4){S.gap=2;S.next=2} /* user asked 29 Dec for 2 and 2 as the default; settings still on the old default follow */if(sv.sound==="synth")S.sound="synth";S.vol=int(sv.vol,1,10,6);
   if(sv.type==="rhythm"||sv.type==="quality"||sv.type==="note"||sv.type==="mix"||sv.type==="staff")S.type=sv.type;
   if(Array.isArray(sv.sClefs)){var sc=Object.keys(SCLEF).filter(function(k){return sv.sClefs.indexOf(k)>=0});if(sc.length)S.sClefs=sc}S.sLedger=sv.sLedger!==false;if(sv.sNamed==="near"||sv.sNamed==="far")S.sNamed=sv.sNamed;S.spread=!!sv.spread;Object.keys(GAMES).forEach(function(g){ /* each game's own level (user asked 1 Jan, like the math app); older settings had one level and offsets */
-    S.lv[g]=sv.lv&&typeof sv.lv==="object"?int(sv.lv[g],1,6,S.level):Math.max(1,Math.min(6,S.level+(sv.adj&&typeof sv.adj==="object"?int(sv.adj[g],-5,5,0):0)))});S.nOwn=!!sv.nOwn;S.sOwn=!!sv.sOwn;S.think=int(sv.think,0,120,4);
+    S.lv[g]=sv.lv&&typeof sv.lv==="object"?int(sv.lv[g],1,6,S.level):Math.max(1,Math.min(6,S.level+(sv.adj&&typeof sv.adj==="object"?int(sv.adj[g],-5,5,0):0)))});S.nOwn=!!sv.nOwn;S.sOwn=!!sv.sOwn;S.think=int(sv.think,0,120,8);if(!(sv.v>=5)&&S.think===4)S.think=8; /* user asked 2 Jan for about double the thinking time */
   if(Array.isArray(sv.mix)){var mx=Object.keys(GAMES).filter(function(k){return sv.mix.indexOf(k)>=0});if(mx.length>=2)S.mix=mx}
   (function(){var a=sv.nNotes,c=sv.nCads,e;
     if(!Array.isArray(a)||!Array.isArray(c)){try{e=JSON.parse(localStorage.getItem("solfege-ear-settings"))||{}}catch(x){e={}} /* first time: start from the Solfège Ear Trainer's own choices, if it has been used on this device */
       if(!Array.isArray(a))a=e.notes;if(!Array.isArray(c))c=e.cads}
     if(Array.isArray(a)){a=[0,1,2,3,4,5,6,7].filter(function(n){return a.indexOf(n)>=0});if(a.length>=2)S.nNotes=a}
-    if(Array.isArray(c)){c=Object.keys(CADS).filter(function(k){return c.indexOf(k)>=0});if(c.length)S.nCads=c}})();S.arp=!!sv.arp;if(sv.meter==="3"||sv.meter==="mix"||sv.meter==="6")S.meter=sv.meter;if([1,3,4,6,8].indexOf(sv.bars)>=0)S.bars=sv.bars;if(sv.rv==="q"||sv.rv==="s")S.rv=sv.rv;S.trip=!!sv.trip;S.open=!!sv.open;S.reps=int(sv.reps,1,4,2);if(sv.say==="count"||sv.say==="chant")S.say=sv.say;S.click=sv.click!==false}}catch(e){}
-function save(){try{S.v=4;localStorage.setItem("progression-trainer-settings",JSON.stringify(S))}catch(e){}}
+    if(Array.isArray(c)){c=Object.keys(CADS).filter(function(k){return c.indexOf(k)>=0});if(c.length)S.nCads=c}})();S.arp=!!sv.arp;if(sv.meter==="3"||sv.meter==="mix"||sv.meter==="6")S.meter=sv.meter;if([1,3,4,6,8].indexOf(sv.bars)>=0)S.bars=sv.bars;if(sv.rv==="q"||sv.rv==="s")S.rv=sv.rv;S.trip=!!sv.trip;S.open=!!sv.open;S.reps=int(sv.reps,1,4,2);if(sv.say==="count"||sv.say==="chant")S.say=sv.say;S.click=sv.v>=5?!!sv.click:false /* user asked 2 Jan: by default no metronome over the notes; settings saved before that are switched off once */}}catch(e){}
+function save(){try{S.v=5;localStorage.setItem("progression-trainer-settings",JSON.stringify(S))}catch(e){}}
 
 /* ---------- sound (same piano as the Solfège Ear Trainer) ---------- */
 var ctx=null,master=null,live=[],timers=[],dry=false; /* dry: work out timings without making sound */
@@ -807,6 +807,7 @@ function schedChant(P,t0){
     src.connect(g);g.connect(master);src.start(t);src.stop(end+.02)});
   return{dur:barS*(P.bars.length+1)+.3};
 }
+var ANNOUNCE={chords:"Chord progression",rhythm:"Rhythm",quality:"Chord quality",note:"Solfège note"};
 function schedAnswer(P,t0){return P.type==="r"&&S.say==="chant"?schedChant(P,t0):schedSay(sayTokens(P),t0)}
 function schedSay(tokens,t0){
   var t=t0;
@@ -821,7 +822,7 @@ function vocab(){ /* every clip name the app can ask for; used to build voice.js
   var v={},add=function(x){v[x]=1};
   ["maj","min"].forEach(function(m){Object.keys(VOC[m]).forEach(function(id){add(labSay(VOC[m][id],m==="min"))})});
   Object.keys(SAYSYL).forEach(function(k){add(SAYSYL[k])});["Bass","Soprano","In three","In four","ee","and","uh","trip","let","rest"].forEach(add);
-  ORD.forEach(function(o){add(o);add("Bar "+o)});[RNAME,RREST,RCOMBO,RCOMBO6].forEach(function(o){Object.keys(o).forEach(function(k){add(o[k])})});add("tied to");["ta","ti","ka","tu","te"].forEach(function(w){add("ch:"+w)});Object.keys(SCLEF).forEach(function(k){add(SCLEF[k].name)});for(var g=-7;g<=7;g++)add(sSigWords(g));for(var ps=-4;ps<=12;ps++)add(sPosWords(ps));SMAJK.forEach(function(k){add("Key of "+k+" major")});SMINK.forEach(function(k){add("Key of "+k+" minor")});["sharp","flat","natural"].forEach(function(k){add("with a "+k)});add("Major key");add("Minor key");QC.forEach(function(q){add(q[1])});INVS.forEach(add);
+  ORD.forEach(function(o){add(o);add("Bar "+o)});[RNAME,RREST,RCOMBO,RCOMBO6].forEach(function(o){Object.keys(o).forEach(function(k){add(o[k])})});add("tied to");Object.keys(ANNOUNCE).forEach(function(k){add(ANNOUNCE[k])});["ta","ti","ka","tu","te"].forEach(function(w){add("ch:"+w)});Object.keys(SCLEF).forEach(function(k){add(SCLEF[k].name)});for(var g=-7;g<=7;g++)add(sSigWords(g));for(var ps=-4;ps<=12;ps++)add(sPosWords(ps));SMAJK.forEach(function(k){add("Key of "+k+" major")});SMINK.forEach(function(k){add("Key of "+k+" minor")});["sharp","flat","natural"].forEach(function(k){add("with a "+k)});add("Major key");add("Minor key");QC.forEach(function(q){add(q[1])});INVS.forEach(add);
   return Object.keys(v);
 }
 
@@ -968,6 +969,8 @@ function plan(Q,only){
   var ST=Q.type==="s";dry=true;var pl=schedPlay(Q,0),say=(S.speak||ST)&&!only?schedAnswer(Q,0).dur:0;dry=false;
   if(only)add({t:"play",pill:0,marks:pl.marks},pl.dur);
   else{
+    if(S.type==="mix"&&!ST&&S.speak){var gm=GAME_OF[Q.type]||"chords",nm=ANNOUNCE[gm];dry=true;var nd=schedSay([nm],0).dur;dry=false; /* user asked 2 Jan: in a mix, say which game it is; staff reading already opens with the clef */
+      if(nd>0){add({t:"name",pill:-1,a:GAMES[gm],b:"Coming up.",say:nm},nd);add({t:"wait",pill:-1,a:GAMES[gm],b:"Coming up."},.5)}}
     if(S.home&&!Q.type&&Q.ids[0]!=="I"&&Q.ids[0]!=="i")add({t:"home",pill:-1,a:"Home chord",b:"This is the key."},2); /* user: no need when the progression itself starts on the home chord */
     var N=S.reps,NP=ST?1:N,k;
     for(k=0;k<NP;k++){var a=ST?"Picture it":k?"Listen again":"Listen",gp=ST?S.think:S.gap;add({t:"play",pill:k,a:a,marks:pl.marks},pl.dur);if(gp>0)add({t:"wait",pill:k,a:a,b:k<NP-1?"It plays again in a moment.":"The answer is next."},gp)}
@@ -991,7 +994,7 @@ function render(tr,cb){
   var kc=ctx,km=master;ctx=off;master=off.createGain();master.gain.value=.15*S.vol;
   var comp=off.createDynamicsCompressor();comp.threshold.value=-10;comp.knee.value=10;comp.ratio.value=12;comp.attack.value=.003;comp.release.value=.25;
   master.connect(comp);comp.connect(off.destination);
-  try{tr.segs.forEach(function(g){if(g.t==="home")schedHome(tr.P,g.s);else if(g.t==="play")schedPlay(tr.P,g.s);else if(g.t==="show"&&(S.speak||tr.P.type==="s"))schedAnswer(tr.P,g.s)})}
+  try{tr.segs.forEach(function(g){if(g.t==="home")schedHome(tr.P,g.s);else if(g.t==="name")schedSay([g.say],g.s);else if(g.t==="play")schedPlay(tr.P,g.s);else if(g.t==="show"&&(S.speak||tr.P.type==="s"))schedAnswer(tr.P,g.s)})}
   finally{ctx=kc;master=km;live=[]}
   function done(buf){if(fin)return;fin=true;tr.url=URL.createObjectURL(wav(buf));cb(tr)}
   off.oncomplete=function(e){done(e.renderedBuffer)};var pr=off.startRendering();if(pr&&pr.then)pr.then(done,function(){});
