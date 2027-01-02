@@ -147,6 +147,7 @@ h1 span{color:var(--rose)}
   <fieldset class="onlyC"><legend>Notes in each chord</legend><div class="chips" id="sNv"></div></fieldset>
   <fieldset class="onlyS"><legend>Clefs and ledger lines come from</legend><div class="chips" id="sSOwn"></div></fieldset>
   <fieldset class="onlyS" id="fSClef"><legend>Clefs</legend><div class="chips" id="sSClef"></div></fieldset>
+  <fieldset class="onlyS" id="fSNamed"><legend>The key is</legend><div class="chips" id="sSNamed"></div></fieldset>
   <fieldset class="onlyS" id="fSLed"><legend>Ledger lines</legend><div class="chips" id="sSLed"></div></fieldset>
   <fieldset class="onlyS"><legend>Thinking time</legend><div class="chips"><label>Seconds before the answer <input type="number" id="iThink" min="0" max="120" step="1" inputmode="numeric"></label></div></fieldset>
   <fieldset class="onlyC onlyN onlyS"><legend>Key</legend><div class="chips" id="sKeys"></div></fieldset>
@@ -173,7 +174,7 @@ h1 span{color:var(--rose)}
   <p>Chord quality works the same way with a single chord: it plays twice, its quality is spoken and shown together with a keyboard picture of its notes, and it plays once more. Its levels: 1 has major and minor triads; 2 adds diminished and augmented; 3 adds inversions of triads; 4 adds dominant, major and minor sevenths; 5 adds half-diminished and diminished sevenths; 6 adds inversions of seventh chords. The augmented triad and the diminished seventh are never inverted, because their inversions sound the same. With the notes spread out, the upper notes are shuffled so that any note of the chord may be on top: only the bass tells you the inversion.</p>
   <p>Solfège note is the Solfège Ear Trainer's quiz with nothing to press. A tonicization tells your ear where home is, then one note sounds. That pair plays twice, the note's syllable is spoken and shown with the key, and the pair plays once more. Tick the tonicization patterns and the scale steps you want in the draw; each question picks one of each at random in a new key. In minor keys the notes come from the natural minor scale, while the dominant chords keep the raised seventh. High Do is spoken as "Do".</p>
   <p>Under Dictation type, with Mix off you pick one game. Turn Mix on and tick two or more: each question is one of them, picked at random (never the same one three times running). Every game has its own level, 1 to 6, shown beside its name under Dictation type with minus and plus buttons; the line under each game says what its level means. The Level group sets every game to the same level in one tap, for a session at one difficulty, and you can then move any single game up or down for the ones you find easier or harder. With "Around this level" each question's level is drawn afresh around its game's level: half the time the level itself, one in five each for one level easier and one harder, one in twenty each for two away. Everything a level does not decide stays yours to set (length, tempo, key, note values, meter and so on). In Solfège note and Staff reading the level decides the notes and patterns, or the clefs, sharps and flats and ledger lines; switch those to "My own choices" to use your own lists.</p>
-  <p>Staff reading is the Solfège Trainer spoken aloud, to practise picturing the staff. The voice says the clef, the key signature, whether the key is major or minor when both are in play, and where the note sits ("Treble clef. Two flats. Note is on the third line."). After the thinking time it says the syllable, and the staff is drawn on the screen and in the review. Lines and spaces are counted from the bottom.</p>
+  <p>Staff reading is the Solfège Trainer spoken aloud, to practise picturing the staff. The voice says the clef, the key signature, whether the key is major or minor when both are in play, and where the note sits ("Treble clef. Two flats. Note is on the third line."). After the thinking time it says the syllable, and the staff is drawn on the screen and in the review. Lines and spaces are counted from the bottom. At levels 5 and 6 the key is named and is not the key the signature shows ("Treble clef. Three flats. Key of F major. Note is in the fourth space, with a natural."): the note belongs to the named key, a sharp, flat or natural is given wherever the signature would make it something else, and the syllable is its place in the named key. At level 5 the named key is one or two sharps or flats away; at level 6 it is further.</p>
   <p>It keeps going with the phone locked or the app in the background. The lock screen shows play, pause and next: next skips ahead exactly as a tap on the screen does. The answers are spoken by a recorded voice that is part of the app, so they are heard in the background too.</p>
   <p>Only these settings are saved, in this browser. Nothing is tracked or sent anywhere. Piano notes are recordings from the Fluid R3 GM soundfont (Creative Commons Attribution 3.0), prepared by the midi-js-soundfonts project. The spoken answers were made with the Piper speech system and its LibriTTS voice (Creative Commons Attribution 4.0). Clefs, sharps, flats and noteheads are outlines from the Bravura font (SIL Open Font License).</p>
   </fieldset>
@@ -536,7 +537,7 @@ var BPM={slow:60,med:76,fast:96},BPM6={slow:44,med:56,fast:72}, /* 6/8 counts th
 var LEVELS_Q=["","1 · major and minor triads","2 · adds diminished and augmented triads","3 · adds inversions of triads","4 · adds dominant, major and minor sevenths","5 · adds half-diminished and diminished sevenths","6 · adds inversions of seventh chords"];
 var INVS=["root position","first inversion","second inversion","third inversion"],LETTERS="CDEFGAB",NATS=[0,2,4,5,7,9,11];
 var LEVELS_N=["","1 · Do, Mi and Sol after I – IV – V7 – I","2 · adds Re and a shorter cadence","3 · all seven notes, adds the plagal cadence","4 · adds longer cadences (ii6, vi, six-four)","5 · cadences with diminished sevenths and the Neapolitan","6 · augmented sixths, no opening tonic, home note alone"];
-var LEVELS_S=["","1 · treble clef, at most 1 sharp or flat, on the staff","2 · adds bass clef, up to 2 sharps or flats","3 · up to 4, and one ledger line","4 · adds alto clef, up to 5, two ledger lines","5 · up to 7 sharps or flats","6 · adds tenor clef"];
+var LEVELS_S=["","1 · treble clef, at most 1 sharp or flat, on the staff","2 · adds bass clef, up to 2 sharps or flats","3 · up to 4, and one ledger line","4 · adds alto and tenor clefs, up to 7, two ledger lines","5 · the key is named and is close to, but not, the signature's key","6 · the named key can be far from the signature (a foreign key)"];
 var LEVELS=["","1 · I, IV and V","2 · adds ii, vi and V7","3 · adds inversions and the cadential six-four","4 · adds seventh chords and their inversions","5 · adds secondary dominants","6 · adds borrowed chords, Neapolitan and augmented sixths"];
 var TEMPO={slow:2.1,med:1.5,fast:1.0};
 
@@ -602,17 +603,31 @@ function sPosWords(pos){ /* 0 is the bottom line, 8 the top line */
   return d===1?"Note is in the space "+w+" the staff":d===2?"Note is on the first ledger line "+w+" the staff":d===3?"Note is just "+w+" the first ledger line "+w+" the staff":"Note is on the second ledger line "+w+" the staff";
 }
 /* levels: which clefs, how many sharps or flats at most, how far off the staff (0 none, 1 one ledger line, 2 two) */
-var SLEV=[null,{c:["treble"],k:1,l:0},{c:["treble","bass"],k:2,l:0},{c:["treble","bass"],k:4,l:1},{c:["treble","bass","alto"],k:5,l:2},{c:["treble","bass","alto"],k:7,l:2},{c:["treble","bass","alto","tenor"],k:7,l:2}];
+var SLEV=[null,{c:["treble"],k:1,l:0,n:"off"},{c:["treble","bass"],k:2,l:0,n:"off"},{c:["treble","bass"],k:4,l:1,n:"off"},{c:["treble","bass","alto","tenor"],k:7,l:2,n:"off"},
+  {c:["treble","bass","alto","tenor"],k:7,l:2,n:"near"},{c:["treble","bass","alto","tenor"],k:7,l:2,n:"far"}];
+SG.natural={"d":"M141 -181C139 -181 138 -180 137 -180C137 -180 73 -157 47 -157C41 -157 37 -158 37 -162V-329C37 -336 31 -341 25 -341H12C5 -341 0 -336 0 -329V186C0 192 3 195 8 195C9 195 11 194 12 194C12 194 14 194 15 193C29 187 85 163 114 163C124 163 131 166 131 174V323C131 330 136 335 143 335H156C162 335 168 330 168 323V-179C168 -184 164 -187 160 -187C159 -187 157 -187 156 -186ZM37 -39C37 -53 98 -79 122 -79C128 -79 131 -78 131 -74V29C131 47 74 70 49 70C42 70 37 68 37 64Z","w":168};
+function sAccOf(letter,g){return g>0&&SSH.slice(0,g).indexOf(letter)>=0?1:g<0&&SFL.slice(0,-g).indexOf(letter)>=0?-1:0}
+/* Levels 5 and 6 (user asked 1 Jan): the key is named and is not the key the signature shows; near = one or two sharps or flats away,
+   far = three or more (a foreign key). The note always belongs to the named key, so it carries a sharp, flat or natural wherever
+   the signature would make it something else. The syllable is the note's place in the named key. */
 function genStaff(prev,lv){
-  var V=S.sOwn?{c:S.sClefs,k:7,l:S.sLedger?2:0}:SLEV[lv],clef,sig,pos,n=0,lo=-1-2*V.l+(V.l?1:0),hi=9+2*V.l-(V.l?1:0);
+  var V=S.sOwn?{c:S.sClefs,k:7,l:S.sLedger?2:0,n:S.sNamed}:SLEV[lv],clef,sig,pos,n=0,lo=-1-2*V.l+(V.l?1:0),hi=9+2*V.l-(V.l?1:0);
   do{clef=V.c[Math.floor(Math.random()*V.c.length)];sig=Math.floor(Math.random()*(2*V.k+1))-V.k;pos=lo+Math.floor(Math.random()*(hi-lo+1))}
   while(prev&&prev.clef===clef&&prev.sig===sig&&prev.pos===pos&&++n<10);
-  var minor=S.keys==="minor"||(S.keys==="mix"&&Math.random()<.5),d=SCLEF[clef].bottom+pos,letter=((d%7)+7)%7,tonic=(((sig*4)%7)+7)%7,mt=(tonic+5)%7;
+  var ks=sig;
+  if(V.n!=="off"){var opts=[],g;for(g=-7;g<=7;g++){var dd=Math.abs(g-sig);if(V.n==="near"?dd===1||dd===2:dd>=3)opts.push(g)}ks=opts[Math.floor(Math.random()*opts.length)]}
+  var minor=S.keys==="minor"||(S.keys==="mix"&&Math.random()<.5),d=SCLEF[clef].bottom+pos,letter=((d%7)+7)%7,tonic=(((ks*4)%7)+7)%7,mt=(tonic+5)%7;
   var syl=!minor?NSYL.maj[(letter-tonic+7)%7]:(S.minor==="la"?NSYL.mla:NSYL.mdo)[(letter-mt+7)%7];
-  var acc=sig>0&&SSH.slice(0,sig).indexOf(letter)>=0?"♯":sig<0&&SFL.slice(0,-sig).indexOf(letter)>=0?"♭":"";
-  return{type:"s",clef:clef,sig:sig,pos:pos,minor:minor,sys:S.minor,syl:syl,letter:SLET[letter]+acc,key:(minor?SMINK:SMAJK)[sig+7]+(minor?" minor":" major"),said:S.keys!=="major"};
+  var a=sAccOf(letter,ks),shown=a!==sAccOf(letter,sig); /* a sign is needed when the signature alone would give a different note */
+  return{type:"s",clef:clef,sig:sig,ks:ks,named:ks!==sig,pos:pos,minor:minor,sys:S.minor,syl:syl,acc:a,sign:shown,letter:SLET[letter]+(a>0?"♯":a<0?"♭":shown?"♮":""),
+    key:(minor?SMINK:SMAJK)[ks+7]+(minor?" minor":" major"),said:S.keys!=="major"};
 }
-function sAsk(P){var t=[SCLEF[P.clef].name,.3,sSigWords(P.sig),.3];if(P.said)t.push(P.minor?"Minor key":"Major key",.3);t.push(sPosWords(P.pos));return t}
+function sAsk(P){
+  var t=[SCLEF[P.clef].name,.3,sSigWords(P.sig),.3];
+  if(P.named)t.push("Key of "+P.key,.3);else if(P.said)t.push(P.minor?"Minor key":"Major key",.3);
+  t.push(sPosWords(P.pos));if(P.sign)t.push(.15,"with a "+(P.acc>0?"sharp":P.acc<0?"flat":"natural"));
+  return t;
+}
 function staffSVG(P){
   var c=SCLEF[P.clef],Y0=79,h="",i,x=190,w=SG.head.w*.04;
   function y(st){return Y0-st*5}
@@ -623,6 +638,7 @@ function staffSVG(P){
   h+=vl(4,y(8)-.6,y(0)+.6)+vl(296,y(8)-.6,y(0)+.6)+gl(c.glyph,13,y(c.clefAt));
   var n=Math.abs(P.sig),ps=P.sig>0?c.sharps:c.flats;for(i=0;i<n;i++)h+=gl(P.sig>0?"sharp":"flat",49+i*(P.sig>0?10.6:9.4),y(ps[i]));
   var nt="";for(i=-2;i>=P.pos;i-=2)nt+=hl(x-4.5,x+w+4.5,y(i),1.6);for(i=10;i<=P.pos;i+=2)nt+=hl(x-4.5,x+w+4.5,y(i),1.6);
+  if(P.sign)nt+=gl(P.acc>0?"sharp":P.acc<0?"flat":"natural",x-14,y(P.pos));
   nt+=gl("head",x,y(P.pos))+(P.pos<4?vl(x+w-.6,y(P.pos)-1.6,Math.max(11,Math.min(y(P.pos)-35,y(4)))):vl(x+.6,y(P.pos)+1.6,Math.min(109,Math.max(y(P.pos)+35,y(4)))));
   return'<svg class="staff" viewBox="0 8 300 104" role="img" aria-label="'+esc(sAsk(P).filter(function(k){return typeof k==="string"}).join(", "))+'">'+h+'<g style="color:var(--rose)">'+nt+"</g></svg>";
 }
@@ -633,7 +649,7 @@ function renderS(el,P,shown){
 }
 
 /* ---------- settings ---------- */
-var S={nNotes:[0,2,4,7],nCads:["full"],level:1,nv:4,keys:"major",len:4,tempo:"med",bass:false,sop:false,minor:"do",speak:true,home:true,by:"count",count:5,mins:10,gap:2,next:2,sound:"piano",vol:6,type:"chords",meter:"4",bars:2,say:"values",click:true,arp:false,rv:"e",trip:false,reps:2,open:false,mix:["chords","rhythm","quality","note","staff"],sClefs:["treble","bass","alto","tenor"],sLedger:true,think:4,spread:false,nOwn:false,sOwn:false,lv:{chords:1,rhythm:1,quality:1,note:1,staff:1}};
+var S={nNotes:[0,2,4,7],nCads:["full"],level:1,nv:4,keys:"major",len:4,tempo:"med",bass:false,sop:false,minor:"do",speak:true,home:true,by:"count",count:5,mins:10,gap:2,next:2,sound:"piano",vol:6,type:"chords",meter:"4",bars:2,say:"values",click:true,arp:false,rv:"e",trip:false,reps:2,open:false,mix:["chords","rhythm","quality","note","staff"],sClefs:["treble","bass","alto","tenor"],sLedger:true,sNamed:"off",think:4,spread:false,nOwn:false,sOwn:false,lv:{chords:1,rhythm:1,quality:1,note:1,staff:1}};
 var GAMES={chords:"Chord progressions",rhythm:"Rhythm",quality:"Chord quality",note:"Solfège note",staff:"Staff reading"},GAME_OF={r:"rhythm",q:"quality",n:"note",s:"staff"};
 function int(v,lo,hi,d){v=Math.round(+v);return v>=lo&&v<=hi?v:d}
 try{var sv=JSON.parse(localStorage.getItem("progression-trainer-settings"));if(sv&&typeof sv==="object"){
@@ -643,7 +659,7 @@ try{var sv=JSON.parse(localStorage.getItem("progression-trainer-settings"));if(s
   if(sv.by==="time")S.by="time";S.count=int(sv.count,1,200,5);if(!(sv.v>=4)&&S.count===10)S.count=5; /* user asked 1 Jan for 5 as the default; settings still on the old default of 10 follow */S.mins=int(sv.mins,1,180,10);
   S.gap=int(sv.gap,0,120,2);S.next=int(sv.next,0,120,2);if(!(sv.v>=3)&&S.gap===4&&S.next===4){S.gap=2;S.next=2} /* user asked 29 Dec for 2 and 2 as the default; settings still on the old default follow */if(sv.sound==="synth")S.sound="synth";S.vol=int(sv.vol,1,10,6);
   if(sv.type==="rhythm"||sv.type==="quality"||sv.type==="note"||sv.type==="mix"||sv.type==="staff")S.type=sv.type;
-  if(Array.isArray(sv.sClefs)){var sc=Object.keys(SCLEF).filter(function(k){return sv.sClefs.indexOf(k)>=0});if(sc.length)S.sClefs=sc}S.sLedger=sv.sLedger!==false;S.spread=!!sv.spread;Object.keys(GAMES).forEach(function(g){ /* each game's own level (user asked 1 Jan, like the math app); older settings had one level and offsets */
+  if(Array.isArray(sv.sClefs)){var sc=Object.keys(SCLEF).filter(function(k){return sv.sClefs.indexOf(k)>=0});if(sc.length)S.sClefs=sc}S.sLedger=sv.sLedger!==false;if(sv.sNamed==="near"||sv.sNamed==="far")S.sNamed=sv.sNamed;S.spread=!!sv.spread;Object.keys(GAMES).forEach(function(g){ /* each game's own level (user asked 1 Jan, like the math app); older settings had one level and offsets */
     S.lv[g]=sv.lv&&typeof sv.lv==="object"?int(sv.lv[g],1,6,S.level):Math.max(1,Math.min(6,S.level+(sv.adj&&typeof sv.adj==="object"?int(sv.adj[g],-5,5,0):0)))});S.nOwn=!!sv.nOwn;S.sOwn=!!sv.sOwn;S.think=int(sv.think,0,120,4);
   if(Array.isArray(sv.mix)){var mx=Object.keys(GAMES).filter(function(k){return sv.mix.indexOf(k)>=0});if(mx.length>=2)S.mix=mx}
   (function(){var a=sv.nNotes,c=sv.nCads,e;
@@ -782,7 +798,7 @@ function vocab(){ /* every clip name the app can ask for; used to build voice.js
   var v={},add=function(x){v[x]=1};
   ["maj","min"].forEach(function(m){Object.keys(VOC[m]).forEach(function(id){add(labSay(VOC[m][id],m==="min"))})});
   Object.keys(SAYSYL).forEach(function(k){add(SAYSYL[k])});["Bass","Soprano","In three","In four","ee","and","uh","trip","let","rest"].forEach(add);
-  ORD.forEach(function(o){add(o);add("Bar "+o)});[RNAME,RREST,RCOMBO,RCOMBO6].forEach(function(o){Object.keys(o).forEach(function(k){add(o[k])})});add("tied to");Object.keys(SCLEF).forEach(function(k){add(SCLEF[k].name)});for(var g=-7;g<=7;g++)add(sSigWords(g));for(var ps=-4;ps<=12;ps++)add(sPosWords(ps));add("Major key");add("Minor key");QC.forEach(function(q){add(q[1])});INVS.forEach(add);
+  ORD.forEach(function(o){add(o);add("Bar "+o)});[RNAME,RREST,RCOMBO,RCOMBO6].forEach(function(o){Object.keys(o).forEach(function(k){add(o[k])})});add("tied to");Object.keys(SCLEF).forEach(function(k){add(SCLEF[k].name)});for(var g=-7;g<=7;g++)add(sSigWords(g));for(var ps=-4;ps<=12;ps++)add(sPosWords(ps));SMAJK.forEach(function(k){add("Key of "+k+" major")});SMINK.forEach(function(k){add("Key of "+k+" minor")});["sharp","flat","natural"].forEach(function(k){add("with a "+k)});add("Major key");add("Minor key");QC.forEach(function(q){add(q[1])});INVS.forEach(add);
   return Object.keys(v);
 }
 
@@ -873,7 +889,7 @@ function renderAns(el,P,shown){
     '<span class="rn'+(shown?"":" q")+'">'+(shown?labHTML(c.lab):"?")+"</span>"+(bas?'<span class="bas">'+bas[i]+"</span>":"")+"</div>"});
   var n=P.chs.length;el.innerHTML=h;el.className="ans"+(n===5||n===6?" many":"");el.style.setProperty("--n",n<=6?n:Math.ceil(n/2));
 }
-function keyName(P){if(P.type==="s")return P.key+": the note is "+P.letter+", "+P.syl;if(P.type==="n")return P.key+": "+nSyls(P)[0]+" is "+P.name+", so "+nLabel(P)+" is "+P.letter;if(P.type==="r")return P.meter===6?"6/8 time":P.meter+"/4 time";if(P.type==="q")return qSub(P);return(P.minor?MINKEYS:KEYS)[P.pc]+(P.minor?" minor":" major")}
+function keyName(P){if(P.type==="s")return(P.named?"Key of ":"")+P.key+": the note is "+P.letter+", "+P.syl;if(P.type==="n")return P.key+": "+nSyls(P)[0]+" is "+P.name+", so "+nLabel(P)+" is "+P.letter;if(P.type==="r")return P.meter===6?"6/8 time":P.meter+"/4 time";if(P.type==="q")return qSub(P);return(P.minor?MINKEYS:KEYS)[P.pc]+(P.minor?" minor":" major")}
 
 /* ---------- a session ---------- */
 var state="idle",sess=null,P=null,paused=false,shownAt=0,lastIds=null,lastPc=-1,wakeLock=null;
@@ -1073,6 +1089,7 @@ function buildSettings(){
 
   chips($("sSClef"),"checkbox","sc",Object.keys(SCLEF).map(function(k){return{v:k,t:SCLEF[k].name.replace(" clef","")}}),function(v){return S.sClefs.indexOf(v)>=0},function(v,on,inp){
     if(on)S.sClefs=Object.keys(SCLEF).filter(function(k){return k===v||S.sClefs.indexOf(k)>=0});else if(S.sClefs.length>1)S.sClefs=S.sClefs.filter(function(k){return k!==v});else inp.checked=true;save()});
+  chips($("sSNamed"),"radio","sn",[{v:"off",t:"Shown by the key signature"},{v:"near",t:"Named, close to the signature's key"},{v:"far",t:"Named, far from the signature's key"}],function(v){return S.sNamed===v},function(v){S.sNamed=v;save()});
   chips($("sSLed"),"radio","sl",[{v:true,t:"Up to two ledger lines"},{v:false,t:"On the staff only"}],function(v){return S.sLedger===v},function(v){S.sLedger=v;save()});
   $("iThink").value=S.think;
   chips($("sNCad"),"checkbox","nc",Object.keys(CADS).map(function(k){return{v:k,t:CADS[k].label}}),function(v){return S.nCads.indexOf(v)>=0},function(v,on,inp){
@@ -1082,7 +1099,7 @@ function buildSettings(){
     function(v){return S.nNotes.indexOf(v)>=0},function(v,on,inp){
     if(on){S.nNotes.push(v);S.nNotes.sort(function(a,b){return a-b})}else if(S.nNotes.length>2)S.nNotes=S.nNotes.filter(function(n){return n!==v});else inp.checked=true;save()});
   for(var q=0;q<els.length;q++)els[q].hidden=MX?!["chords","rhythm","quality","note","staff"].some(function(g){return S.mix.indexOf(g)>=0&&els[q].classList.contains({chords:"onlyC",rhythm:"onlyR",quality:"onlyQ",note:"onlyN",staff:"onlyS"}[g])})&&!els[q].classList.contains("onlyM"):!els[q].classList.contains(cls);
-  if(!S.nOwn)$("fNCad").hidden=$("fNNote").hidden=true;if(!S.sOwn)$("fSClef").hidden=$("fSLed").hidden=true;
+  if(!S.nOwn)$("fNCad").hidden=$("fNNote").hidden=true;if(!S.sOwn)$("fSClef").hidden=$("fSLed").hidden=$("fSNamed").hidden=true;
   /* user asked 1 Jan: in a mix each game's level can be nudged on its own, because some come easier than others */
   chips($("sOpen"),"radio","op",[{v:false,t:"Close together"},{v:true,t:"Spread out, any chord note on top (listen to the bass)"}],function(v){return S.open===v},function(v){S.open=v;save()});
   chips($("sArp"),"radio","ar",[{v:false,t:"All notes together"},{v:true,t:"Together, then one note at a time"}],function(v){return S.arp===v},function(v){S.arp=v;save()});
